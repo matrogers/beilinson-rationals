@@ -16,5 +16,5 @@ K-theory to algebraic geometry and number theory*, Contemporary Mathematics **55
 
 ## This package
 
-M. Rogers, *Predicting the rational numbers in Beilinson's conjecture for elliptic curves*, draft, December 2026:
+M. Rogers, *Predicting the rational numbers in Beilinson's conjecture for elliptic curves*, December 2026:
 [paper/boyd_congruences.pdf](paper/boyd_congruences.pdf). Its bibliography lists the other works used.
