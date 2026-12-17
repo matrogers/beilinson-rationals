@@ -143,8 +143,8 @@ returns $\frac12$.
 \subsection*{Outline}
 Section \ref{sec:mahler} is about Mahler measures: it defines the modular symbols, gives the
 evidence for Conjecture \ref{conj:main}, explains the primes in the denominators of $r_k$,
-treats two more of Boyd's families, and shows how the congruence follows formally from the
-$p$-adic Beilinson conjecture, which also gives a version modulo $p^2$.  Section \ref{sec:BG} is
+treats two more of Boyd's families, and explains how the congruence is related to the
+$p$-adic Beilinson conjecture, which also suggests a version modulo $p^2$.  Section \ref{sec:BG} is
 about the other classical source of examples of \eqref{eq:beilinson}, the elliptic dilogarithms
 of torsion points studied by Bloch and Grayson.  There the element $\xi$ is supported on the
 multiples of a rational torsion point, and we give a congruence of the same kind for points of
@@ -190,8 +190,8 @@ experiment.
 
 
 We computed $r_k$ to 20 digits from \eqref{eq:boyd} for $k\le70$ (Table \ref{tab:rk}) and then
-tested \eqref{eq:law} exactly, for $56$ values of $k\le68$ and all primes $5\le p<200$ not dividing
-$Nk$.
+tested \eqref{eq:law} exactly, for $56$ values of $k\le68$ and the primes $p<200$ not dividing
+$Nk$ shown in the table.
 
 \begin{center}
 \begin{tabular}{lrr}
@@ -285,7 +285,8 @@ Let $p\ge5$ be a prime not dividing $Nk$.  If $p$ divides the denominator $b_k$,
 modulo $p$.  If $p$ divides the numerator $a_k$, it forces $M_p(k)\equiv0$.  These are necessary
 conditions only.  The converse can fail: if $S_p(k)\equiv0$ then either $p$ divides $b_k$ or
 $M_p(k)\equiv0$ as well, and in the second case the congruence modulo $p$ says nothing about
-$r_k$.  For the primes that do divide $a_k$ or $b_k$ this is what happens:
+$r_k$.  For $k\le68$ there are $14$ pairs $(k,p)$ with $p\ge5$, $p\nmid Nk$ and $p$ dividing
+$a_k$ or $b_k$, and the required vanishing occurs in all of them.  Seven of them:
 \begin{center}
 \begin{tabular}{rll}
 \toprule
@@ -300,7 +301,9 @@ $k$ & $r_k$ & observed\\
 \bottomrule
 \end{tabular}
 \end{center}
-These primes divide neither $N$ nor $k(k^2-16)$ nor the modular degree of $E_k$, and we know no
+(The other seven are $(k,p)=(47,13)$, $(53,5)$, $(58,5)$, $(61,7)$, $(62,37)$, $(63,11)$,
+$(65,11)$, all with $p\mid b_k$.)  The primes in the table divide neither $N$ nor $k(k^2-16)$ nor
+the modular degree of $E_k$, and we know no
 formula for them in terms of local data.  The law says where they come from.  The situation is
 reminiscent of Kummer's criterion: $p$ divides the class number of $\Q(\zeta_p)$ if and only if
 it divides the numerator of one of the Bernoulli numbers $B_2,B_4,\dots,B_{p-3}$, which are
@@ -333,8 +336,11 @@ $c_n$ be the constant term of $P^n$, and put
  G(k)=\sum_{n\ge0}c_nk^{-n},\qquad e_k=\frac{2\pi\,G(k)/|k|}{\Omega^-},\qquad
  M_p(k)=\frac{k^{p-1}-1}{p}-\sum_{n=1}^{p-1}\frac{c_n}{n}k^{-n}\in\F_p .
 \]
-The number $e_k$ is a ratio of two periods of $E_k$, hence rational; in the examples it is $1$,
-$\frac12$ or $\frac13$.
+Both $2\pi G(k)/|k|$ and $\Omega^-$ are periods of holomorphic differentials on $E_k$ with
+rational coefficients, and in the examples their ratio $e_k$ is rational: it is $1$, $\frac12$
+or $\frac13$.  (A ratio of two periods is rational when the two cycles are proportional in
+homology; we have not proved this for the cycle that gives $G$, and we use $e_k$ as it is found
+numerically.)
 \begin{conjecture}\label{conj:families}
 If $m(k-P)=r_k\,L'(E_k,0)$ with $r_k$ rational, then for all primes $p\nmid 6Nk$ not dividing the
 denominator of $e_k$
@@ -346,7 +352,7 @@ For $P=-(x+1/x+y+1/y)$ the constant terms are
 \begin{equation}\label{eq:cboyd}
  c_{2n}=\binom{2n}{n}^{2},\qquad c_{2n+1}=0,
 \end{equation}
-the terms with $(p-1)/2<n<p$ vanish modulo $p$, and this is Conjecture \ref{conj:main}.  We tested
+so $M_p(k)$ is the sum \eqref{eq:M}, and this is Conjecture \ref{conj:main}.  We tested
 two more of Boyd's families, with nothing refitted.  For the Hesse family $x^3+y^3+1-kxy$, where
 $P=(x^3+y^3+1)/xy$,
 \begin{equation}\label{eq:chesse}
@@ -382,7 +388,7 @@ a Laurent polynomial in $x,y$ with integer coefficients, of degree $p$ in $u$.  
 Frobenius difference of $1-uP$.  Write $\operatorname{CT}$ for the constant term in $x,y$.
 
 \begin{proposition}\label{prop:fd}
-For every prime $p$,
+For every odd prime $p$,
 \[
  \operatorname{CT}\Lambda_p(u)\equiv N_p(u):=-\sum_{n=1}^{p-1}\frac{c_n}{n}u^n-\frac{c_p-c_1}{p}\,u^p\pmod p .
 \]
@@ -392,7 +398,8 @@ $M_p(k)\equiv\frac{k^{p-1}-1}{p}+\operatorname{CT}\Lambda_p(1/k)$.
 \begin{proof}
 Expand $(1-uP)^p$ by the binomial theorem, take constant terms, and use
 $\frac1p\binom pn\equiv(-1)^{n-1}/n\pmod p$ for $0<n<p$ and
-$\operatorname{CT}P^{(p)}=c_1$.
+$\operatorname{CT}P^{(p)}=c_1$.  (For $p=2$ the coefficient of $u^2$ is $(c_2+c_1)/2$, which differs
+from the formula by $c_2$.)
 \end{proof}
 
 The congruence $c_p\equiv c_1\pmod{p^2}$ holds for the four families of this paper and all
@@ -505,7 +512,7 @@ a supersingular prime there is no unit root, the $p$-adic $L$-function of Mazur 
 Swinnerton-Dyer is not bounded, and statement (P) has to be replaced by something else; the
 congruence suggests that whatever replaces it has the same reduction modulo $p$.  One piece of
 evidence that the natural statement is integral and does not involve the unit root: $k\,M_p(k)$
-is exactly the coefficient of $(xy)^p$ in
+is the reduction modulo $p$ of the coefficient of $(xy)^p$ in
 \[
  \frac{F(x,y)^p-F(x^p,y^p)}{p},\qquad F=xy\,P_k=kxy+x^2y+xy^2+x+y ,
 \]
@@ -674,7 +681,7 @@ With $\zeta=e^{2\pi i/5}$ put
  m^*_k=\frac5{2\pi}\big(2D_q(\zeta)+D_q(\zeta^2)\big)\ \ (k<0).
 \]
 Numerically $m(P_k)=m^*_k$ for $k\ge1$ and for $k\le-12$, and then $r_k=m^*_k/L'(E_k,0)$ is the
-reciprocal of the integer $s$ in Boyd's table.  For $-11\le k\le-1$ the polynomial $P_k$ vanishes
+reciprocal of the integer in Boyd's table, up to the sign convention.  For $-11\le k\le-1$ the polynomial $P_k$ vanishes
 on the torus, $m(P_k)\ne m^*_k$, and Boyd found no formula for $m(P_k)$.  But the dilogarithm
 value $m^*_k$ is still a rational multiple of $L'(E_k,0)$, and these are exactly the relations
 in Grayson's table:
@@ -682,10 +689,10 @@ in Grayson's table:
 \begin{tabular}{l|ccccccccccc}
 entry & 11A & 11B & 50A & 50B & 57F & 58B & 110C & 118B & 123A & 155D & 175A\\\hline
 $k$ & $\pm1$ & $-11$ & $2$ & $-8$ & $-9$ & $-4$ & $-10$ & $4$ & $3$ & $-5$ & $7$\\
-$r_k$ & $7,\,2$ & $\frac{25}2$ & $1$ & $1$ & $\frac32$ & $\frac12$ & $\frac12$ & $\frac12$ & $1$ & $\frac12$ & $1$
+$r_k$ & $7,\,2$ & $\frac{25}2$ & $1$ & $1$ & $\frac32$ & $\frac12$ & $\frac12$ & $\frac12$ & $-1$ & $-\frac12$ & $-1$
 \end{tabular}
 \end{center}
-A table row $(B;b_1,b_2)$ is $(1;-4/r_k,\,8/r_k)$ for $k>0$ and $(1;-4/r_k,\,-2/r_k)$ for $k<0$,
+A table row $(B;b_1,b_2)$ is $(1;-4/|r_k|,\,8/|r_k|)$ for $k>0$ and $(1;-4/|r_k|,\,-2/|r_k|)$ for $k<0$,
 after clearing denominators.  So Boyd's numbers and Grayson's are the same numbers, and
 Grayson's table fills the gap $-11\le k\le-1$ in Boyd's.
 
@@ -988,7 +995,8 @@ $p\nmid N$ and $1\le a<p$ put
  \lambda(a)=\frac1{p-1}\sum_{\chi\ \mathrm{odd}}\chi(a)\,\frac{\tau(\bar\chi)^2\,L(C,\chi,1)}{\Omega^-},
 \]
 the sum over the odd Dirichlet characters modulo $p$.  For an elliptic curve the same formula,
-with $\tau(\bar\chi)$ to the first power, returns the modular symbols $[a/p]$, by Birch's formula;
+with $\tau(\bar\chi)$ to the first power and divided by $i$, returns the modular symbols $[a/p]$, by
+Birch's formula;
 we checked this.  Deligne's conjecture predicts that the $\lambda(a)$ are rational.  For the two
 curves and every prime tested they are integers to $12$ digits: multiples of $8$ for the first
 curve and of $16$ for the second.  For example, for the first curve and $p=5$ they are
@@ -1050,8 +1058,7 @@ the pattern persists, \eqref{eq:g2} predicts the rational numbers of \cite{DJZ} 
 arithmetic on the $K$-side and twisted $L$-values on the $L$-side.
 
 \subsection*{Computations}
-Scripts and data: \url{https://github.com/matrogers/boyd-conjectures}, directory
-\texttt{claude/mod-p-law-20261217}.  The package described in Appendix \ref{sec:software} computes the
+The package described in Appendix \ref{sec:software} computes the
 rational numbers of every family in both ways.  The congruence was found in computer experiments carried out
 with the AI system Claude (Anthropic), which also wrote the scripts.
 
