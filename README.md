@@ -159,6 +159,9 @@ change it. There is no a priori bound on the height of `r`, so the output is a p
 
 ## Citing
 
+The conjectures come from D. W. Boyd, *Mahler's measure and special values of L-functions*, Experimental Mathematics 7
+(1998), 37–82 ([Project Euclid](https://projecteuclid.org/euclid.em/1047674271)); see [REFERENCES.md](REFERENCES.md).
+
 M. Rogers, *Predicting the rational numbers in Beilinson's conjecture for elliptic curves*, draft, December 2026
 ([paper/](paper/)). The scripts and logs behind the paper are in the repository `boyd-conjectures`.
 
