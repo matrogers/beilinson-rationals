@@ -7,7 +7,8 @@ Two independent routes to the rational number r in   regulator = r * L'(E, 0):
     numeric(family, a)    floating point: elliptic dilogarithm (or Mahler measure) divided by L'(E, 0),
                           then the nearest rational of small denominator.
 
-Neither is a proof.  Requires SageMath; see the README.
+Here L'(E, 0) is the true derivative, which has the sign of the root number, so r is negative when the root number is -1
+(as in Boyd's tables).  Neither is a proof.  Requires SageMath; see the README.
 """
 try:
     import sage.all  # noqa: F401

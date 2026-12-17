@@ -37,12 +37,11 @@ out = ['# Reference tables', '',
        'They are numerical/conjectural values, not theorems, except where an identity has been proved in the literature.',
        'The same data are in `tables/*.csv`; `python scripts/validate_tables.py` rechecks every row.', '',
        'A blank curve means the conductor is beyond the Cremona database shipped with Sage.', '',
-       "**Sign convention.** Here `L'(E,0)` means the positive number `N·L(E,2)/(4π²)`, so every `r` is positive. The true",
-       "derivative is `w·N·L(E,2)/(4π²)` with `w` the root number, so Boyd's rational number is `w·r`: negative exactly in",
-       'the rows with `w = −1`.', '']
+       "**Sign convention.** `L'(E,0)` is the true derivative, `w·N·L(E,2)/(4π²)` with `w` the root number. The regulators",
+       'and Mahler measures are positive, so `r` is negative exactly in the rows with `w = −1`, as in Boyd\'s tables.', '']
 for fam in ('boyd', 'order4', 'order5', 'order6', 'order3', 'hesse', 'order7'):
     title, par, what = TITLE[fam]; rows = read(fam)
     out += ['## ' + title, '', '`r` = ' + what + '. %d rows.' % len(rows), '', '| %s | conductor | curve | w | r |' % par, '|---:|---:|:---|---:|:---|']
-    out += ['| %s | %s | %s | %s | %s |' % (r['parameter'], r['conductor'], r['curve'], r['root_number'].replace('-', '−'), r['r']) for r in rows] + ['']
+    out += ['| %s | %s | %s | %s | %s |' % (r['parameter'], r['conductor'], r['curve'], r['root_number'].replace('-', '−'), r['r'].replace('-', '−')) for r in rows] + ['']
 open(os.path.join(ROOT, 'TABLES.md'), 'w').write('\n'.join(out))
 print('wrote TABLES.md,', sum(len(read(f)) for f in TITLE), 'rows')

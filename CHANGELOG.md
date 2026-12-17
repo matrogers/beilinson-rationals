@@ -11,4 +11,6 @@ First release.
 
 Renamed from `boyd-padic` to `beilinson-rationals` (import `beilinson_rationals`, command `beilinson-rationals`) before release.
 * Reference tables (`TABLES.md`, `tables/*.csv`, 407 rows) and `scripts/validate_tables.py`; `tables/validation.log` is a full run (`--numeric`).
-* Root-number column in the tables (Boyd's sign is w·r); `validate_tables.py` checks it. `tables/validation.log` predates this column.
+* Sign convention: `L'(E,0)` is the true derivative `w·N·L(E,2)/(4π²)`, so `r` is negative when the root number `w` is −1,
+  as in Boyd's tables. `predict` uses the congruence `r·S_p ≡ ε·M_p` with `S_p = Σ [a/p]/a`, which needs neither the conductor
+  nor the root number. Tables have a `root_number` column and signed `r`; `tables/validation.log` is a full run in this convention.

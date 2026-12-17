@@ -40,11 +40,9 @@ By the functional equation the derivative of $L(E,s)$ at $s=0$ is $w\,N\,L(E,2)/
 $w=\pm1$ is the root number of $E$, so this is a formula for $L(E,2)$.  The conjecture explains
 why $r$ should be rational, but it does not say what it is.
 
-\emph{Convention.}  Throughout this paper $L'(E,0)$ denotes the positive number
-$N\,L(E,2)/(4\pi^2)$, the absolute value of the derivative.  Our rational numbers are therefore
-positive when the regulator is.  Boyd \cite{Bo} uses the derivative itself, so his rational
-numbers are ours multiplied by $w$; this is the reason for the minus signs in his tables, which
-occur exactly when $w=-1$ (for $P_k$ with $k\le 20$: $k=10,11,13,15,17,18,19$).
+Here $L'(E,0)$ is the derivative itself, so it has the sign of $w$.  The regulators that occur
+below are positive, so $r$ is negative exactly when $w=-1$; these are the minus signs in Boyd's
+tables \cite{Bo}.
 
 The best known examples come from Mahler measures.  The Mahler measure of a Laurent polynomial
 $P(x,y)$ is the average of $\log|P|$ over the torus:
@@ -69,7 +67,7 @@ handful of $k$ (see \cite{BZ}) and open in general.
 Boyd remarked that the conjectures ``express no opinion about the value of the rational
 number''.  In every other respect the identities are completely explicit, so the numbers $r_k$ are
 the one part of Boyd's conjectures for which there is no prediction at all.  They look irregular:
-$r_5=6$, $r_7=\frac12$, $r_{16}=11$, $r_{33}=\frac1{204}$, $r_{42}=\frac1{544}$.
+$r_5=6$, $r_7=\frac12$, $r_{16}=11$, $r_{33}=-\frac1{204}$, $r_{42}=\frac1{544}$.
 Table \ref{tab:rk} lists them for $k\le70$.  Numerical studies of such rational numbers include
 \cite{BG,Bo,RV,DJZ,ABLR}.
 
@@ -92,21 +90,22 @@ Fix a prime $p\ge5$ not dividing $Nk$.  We define two elements of $\F_p$.  The f
 \end{equation}
 The second is a sum of modular symbols of $E_k$ (defined in Section \ref{sec:symbols}):
 \begin{equation}\label{eq:T}
- S_p(k)=\sum_{a=1}^{p-1}a\,\sym{a}.
+ S_p(k)=\sum_{a=1}^{p-1}a^{-1}\,\sym{a},
 \end{equation}
+where $a^{-1}$ is the inverse of $a$ modulo $p$.
 
 \begin{conjecture}\label{conj:main}
 Suppose $r_k$ is rational, and write $r_k=a_k/b_k$ in lowest terms.  Then for every prime $p\ge5$
 not dividing $Nk$,
 \begin{equation}\label{eq:lawab}
- N\,a_k\,S_p(k)+b_k\,e_k\,k\,M_p(k)\equiv0\pmod p ,
+ a_k\,S_p(k)\equiv b_k\,e_k\,k\,M_p(k)\pmod p ,
 \end{equation}
 where $e_k=\frac12$ if $k\le3$ or $16\mid k$, and $e_k=1$ otherwise.
 \end{conjecture}
 
 When $p$ does not divide $b_k$ this says
 \begin{equation}\label{eq:law}
- N\,r_k\,S_p(k)+e_k\,k\,M_p(k)\equiv0\pmod p ,
+ r_k\,S_p(k)\equiv e_k\,k\,M_p(k)\pmod p ,
 \end{equation}
 and we write the congruence in this shorter form from now on, here and for the other families,
 with the understanding that it is to be multiplied by the denominator of $r$ when $p$ divides
@@ -119,10 +118,13 @@ measure with its tail removed, and $S_p$, as we explain below, is a value of the
 $E_k$ twisted by a character of conductor $p$.  Whenever $S_p(k)\not\equiv0$ the law can be solved
 for $r_k$:
 \[
- r_k\equiv-\frac{e_k\,k\,M_p(k)}{N\,S_p(k)}\pmod p .
+ r_k\equiv\frac{e_k\,k\,M_p(k)}{S_p(k)}\pmod p .
 \]
 The factor $e_k$ is only a normalisation: it is the ratio of two periods of $E_k$
-(Section \ref{sec:symbols}).
+(Section \ref{sec:symbols}).  Neither the conductor nor the root number appears in the
+congruence, and yet it predicts the sign of $r_k$.  By the functional equation
+(Lemma \ref{lem:fe}), $S_p(k)\equiv-w\,N\sum_aa\,\sym{a}$, so the congruence can also be written
+with the sum $\sum_aa\,\sym{a}$, the conductor and the root number.
 
 \subsection*{Example: $k=7$}
 Here $N=231$ and Boyd's value is $r_7=\frac12$; the identity \eqref{eq:boyd} is not proved.
@@ -130,8 +132,8 @@ Here $N=231$ and Boyd's value is $r_7=\frac12$; the identity \eqref{eq:boyd} is 
 \begin{tabular}{r|rrrrrrrrrrrrr}
 $p$ & 5&13&17&19&23&29&31&37&41&43&47&53&59\\\hline
 $M_p$ & 3&1&1&4&5&10&21&13&11&25&5&52&57\\
-$S_p$ & 3&9&2&13&22&24&10&25&13&5&41&37&18\\
-$-7M_p/(231\,S_p)$ & 3&7&9&10&12&15&16&19&21&22&24&27&30\\
+$S_p$ & 2&1&14&18&1&24&15&34&31&6&23&39&31\\
+$7M_p/S_p$ & 3&7&9&10&12&15&16&19&21&22&24&27&30\\
 $\frac12 \bmod p$ & 3&7&9&10&12&15&16&19&21&22&24&27&30
 \end{tabular}
 \end{center}
@@ -167,16 +169,16 @@ $f$ along a path joining two cusps, and by the theorem of Manin and Drinfeld suc
 rational multiple of $\Omega^-$; so $[c]$ is a rational number, with denominator bounded
 independently of $c$.  It depends only on $c$ modulo $1$ and satisfies $[-c]=-[c]$.  It is
 computed exactly, without any numerical integration, by Manin's continued fraction method; we used \texttt{eclib} through SageMath.  For $k=7$ and
-$p=5$ the symbols $[a/5]$ are $0,2,-2,0$, so $S_5=2\cdot2-3\cdot2=-2\equiv3$.
+$p=5$ the symbols $[a/5]$ are $0,2,-2,0$, and the inverses of $2$ and $3$ modulo $5$ are $3$ and $2$, so $S_5=3\cdot2-2\cdot2=2$.
 
 The sum $S_p$ is an $L$-value in disguise.  By Birch's formula, for an odd character $\chi$
 modulo $p$,
 \[
  \sum_{a=1}^{p-1}\chi(a)\sym{a}=\frac{\tau(\chi)\,L(E_k,\bar\chi,1)}{i\,\Omega^-},
 \]
-with $\tau(\chi)$ the Gauss sum.  Taking $\chi=\omega$, the Teichm\"uller character
-($\omega(a)\equiv a$), shows that $S_p$ is the algebraic part of $L(E_k,\omega^{-1},1)$ reduced
-modulo $p$.
+with $\tau(\chi)$ the Gauss sum.  Taking $\chi=\omega^{-1}$, where $\omega$ is the Teichm\"uller
+character ($\omega(a)\equiv a$), shows that $S_p$ is the algebraic part of $L(E_k,\omega,1)$
+reduced modulo $p$.
 
 The number $e_k$ is $H_k/\Omega^-$, where
 $H_k=\frac{2\pi}{k}\,{}_2F_1(\frac12,\frac12;1;\frac{16}{k^2})$ is the period attached to the
@@ -236,7 +238,7 @@ $S_p(k)\not\equiv0$, solved \eqref{eq:law} for $r_k$ modulo each of the first ha
 combined the residues, and reconstructed $a/b$; primes with $S_p(k)\equiv0$ carry no information
 about $r_k$ and are left out of this step.  In each of the $56$ rows the result is the number
 $r_k$ of Table \ref{tab:rk}, and the remaining primes then confirm it.  For the open cases
-$k=7,10,24$ this gives $\frac12,\frac18,\frac18$.  We have no a priori bound for the height of
+$k=7,10,24$ this gives $\frac12,-\frac18,\frac18$.  We have no a priori bound for the height of
 $r_k$, so the output of this procedure is a prediction and not a proof that $r_k$ has that
 value, even granting the conjecture; the modulus was always far larger than the square of the
 height found.
@@ -247,29 +249,29 @@ height found.
 \toprule
 $k$ & $N$ & $r_k$ & $k$ & $N$ & $r_k$ & $k$ & $N$ & $r_k$\\
 \midrule
-1 & 15 & $1$ & 25 & 3045 & $\tfrac{1}{16}$ & 48 & 429 & $\tfrac{1}{2}$ \\
+1 & 15 & $1$ & 25 & 3045 & $-\tfrac{1}{16}$ & 48 & 429 & $-\tfrac{1}{2}$ \\
 2 & 24 & $1$ & 26 & 17160 & $\tfrac{1}{128}$ & 49 & 5565 & $\tfrac{1}{24}$ \\
-3 & 21 & $2$ & 27 & 2139 & $\tfrac{1}{12}$ & 50 & 2760 & $\tfrac{1}{16}$ \\
-5 & 15 & $6$ & 28 & 336 & $\tfrac{1}{2}$ & 51 & 131835 & $\tfrac{1}{704}$ \\
-6 & 120 & $\tfrac{1}{2}$ & 29 & 4785 & $\tfrac{1}{24}$ & 52 & 4368 & $\tfrac{1}{24}$ \\
+3 & 21 & $2$ & 27 & 2139 & $\tfrac{1}{12}$ & 50 & 2760 & $-\tfrac{1}{16}$ \\
+5 & 15 & $6$ & 28 & 336 & $-\tfrac{1}{2}$ & 51 & 131835 & $\tfrac{1}{704}$ \\
+6 & 120 & $\tfrac{1}{2}$ & 29 & 4785 & $-\tfrac{1}{24}$ & 52 & 4368 & $\tfrac{1}{24}$ \\
 7 & 231 & $\tfrac{1}{2}$ & 30 & 26520 & $\tfrac{1}{240}$ & 53 & 21147 & $\tfrac{1}{80}$ \\
-8 & 24 & $4$ & 31 & 3255 & $\tfrac{1}{16}$ & 54 & 3480 & $\tfrac{1}{24}$ \\
+8 & 24 & $4$ & 31 & 3255 & $-\tfrac{1}{16}$ & 54 & 3480 & $-\tfrac{1}{24}$ \\
 9 & 195 & $\tfrac{1}{2}$ & 32 & 42 & $3$ & 55 & 165495 & $\tfrac{1}{720}$ \\
-10 & 840 & $\tfrac{1}{8}$ & 33 & 35409 & $\tfrac{1}{204}$ & 56 & 10920 & $\tfrac{1}{64}$ \\
-11 & 1155 & $\tfrac{1}{8}$ & 34 & 38760 & $\tfrac{1}{256}$ & 57 & 184281 & $\tfrac{1}{884}$ \\
-12 & 48 & $2$ & 35 & 42315 & $\tfrac{1}{224}$ & 58 & 21576 & $\tfrac{1}{120}$ \\
-13 & 663 & $\tfrac{1}{4}$ & 36 & 240 & $\tfrac{1}{2}$ & 59 & 68145 & $\tfrac{1}{288}$ \\
-14 & 840 & $\tfrac{1}{8}$ & 37 & 50061 & $\tfrac{1}{208}$ & 60 & 1680 & $\tfrac{1}{12}$ \\
-15 & 3135 & $\tfrac{1}{24}$ & 38 & 54264 & $\tfrac{1}{288}$ & 61 & 226005 & $\tfrac{1}{896}$ \\
+10 & 840 & $-\tfrac{1}{8}$ & 33 & 35409 & $-\tfrac{1}{204}$ & 56 & 10920 & $-\tfrac{1}{64}$ \\
+11 & 1155 & $-\tfrac{1}{8}$ & 34 & 38760 & $\tfrac{1}{256}$ & 57 & 184281 & $-\tfrac{1}{884}$ \\
+12 & 48 & $2$ & 35 & 42315 & $\tfrac{1}{224}$ & 58 & 21576 & $-\tfrac{1}{120}$ \\
+13 & 663 & $-\tfrac{1}{4}$ & 36 & 240 & $\tfrac{1}{2}$ & 59 & 68145 & $-\tfrac{1}{288}$ \\
+14 & 840 & $\tfrac{1}{8}$ & 37 & 50061 & $-\tfrac{1}{208}$ & 60 & 1680 & $\tfrac{1}{12}$ \\
+15 & 3135 & $-\tfrac{1}{24}$ & 38 & 54264 & $\tfrac{1}{288}$ & 61 & 226005 & $\tfrac{1}{896}$ \\
 16 & 15 & $11$ & 39 & 58695 & $\tfrac{1}{336}$ & 62 & 237336 & $\tfrac{1}{1184}$ \\
-17 & 4641 & $\tfrac{1}{24}$ & 40 & 1320 & $\tfrac{1}{8}$ & 63 & 83013 & $\tfrac{1}{396}$ \\
-18 & 1848 & $\tfrac{1}{16}$ & 41 & 22755 & $\tfrac{1}{112}$ & 64 & 510 & $\tfrac{1}{4}$ \\
-19 & 6555 & $\tfrac{1}{40}$ & 42 & 73416 & $\tfrac{1}{544}$ & 65 & 273585 & $\tfrac{1}{1056}$ \\
-20 & 240 & $\tfrac{1}{2}$ & 43 & 78819 & $\tfrac{1}{312}$ & 66 & 286440 & $\tfrac{1}{1984}$ \\
-21 & 1785 & $\tfrac{1}{12}$ & 44 & 2640 & $\tfrac{1}{16}$ & 67 & 99897 & $\tfrac{1}{336}$ \\
-22 & 3432 & $\tfrac{1}{24}$ & 45 & 4305 & $\tfrac{1}{24}$ & 68 & 816 & $\tfrac{1}{4}$ \\
+17 & 4641 & $-\tfrac{1}{24}$ & 40 & 1320 & $-\tfrac{1}{8}$ & 63 & 83013 & $-\tfrac{1}{396}$ \\
+18 & 1848 & $-\tfrac{1}{16}$ & 41 & 22755 & $\tfrac{1}{112}$ & 64 & 510 & $\tfrac{1}{4}$ \\
+19 & 6555 & $-\tfrac{1}{40}$ & 42 & 73416 & $\tfrac{1}{544}$ & 65 & 273585 & $\tfrac{1}{1056}$ \\
+20 & 240 & $\tfrac{1}{2}$ & 43 & 78819 & $-\tfrac{1}{312}$ & 66 & 286440 & $-\tfrac{1}{1984}$ \\
+21 & 1785 & $-\tfrac{1}{12}$ & 44 & 2640 & $-\tfrac{1}{16}$ & 67 & 99897 & $\tfrac{1}{336}$ \\
+22 & 3432 & $\tfrac{1}{24}$ & 45 & 4305 & $\tfrac{1}{24}$ & 68 & 816 & $-\tfrac{1}{4}$ \\
 23 & 1311 & $\tfrac{1}{6}$ & 46 & 19320 & $\tfrac{1}{128}$ & 69 & 327405 & $\tfrac{1}{1808}$ \\
-24 & 840 & $\tfrac{1}{8}$ & 47 & 103071 & $\tfrac{1}{416}$ & 70 & 341880 & $\tfrac{1}{1920}$ \\
+24 & 840 & $\tfrac{1}{8}$ & 47 & 103071 & $-\tfrac{1}{416}$ & 70 & 341880 & $-\tfrac{1}{1920}$ \\
 \bottomrule
 \end{tabular}
 \caption{$r_k=m(k+x+1/x+y+1/y)/L'(E_k,0)$, recognised from 20-digit values, and the conductor $N$ of $E_k$.}\label{tab:rk}
@@ -279,7 +281,7 @@ $k$ & $N$ & $r_k$ & $k$ & $N$ & $r_k$ & $k$ & $N$ & $r_k$\\
 
 
 Let $p\ge5$ be a prime not dividing $Nk$.  If $p$ divides the denominator $b_k$, then
-\eqref{eq:lawab} forces $S_p(k)\equiv0$: the twisted $L$-value $L(E_k,\omega^{-1},1)$ vanishes
+\eqref{eq:lawab} forces $S_p(k)\equiv0$: the twisted $L$-value $L(E_k,\omega,1)$ vanishes
 modulo $p$.  If $p$ divides the numerator $a_k$, it forces $M_p(k)\equiv0$.  These are necessary
 conditions only.  The converse can fail: if $S_p(k)\equiv0$ then either $p$ divides $b_k$ or
 $M_p(k)\equiv0$ as well, and in the second case the congruence modulo $p$ says nothing about
@@ -290,11 +292,11 @@ $r_k$.  For the primes that do divide $a_k$ or $b_k$ this is what happens:
 $k$ & $r_k$ & observed\\
 \midrule
 16 & $11$ & $M_{11}\equiv0$\\
-33 & $1/204=1/(12\cdot17)$ & $S_{17}\equiv0$\\
-37 & $1/208=1/(16\cdot13)$ & $S_{13}\equiv0$\\
+33 & $-1/204=-1/(12\cdot17)$ & $S_{17}\equiv0$\\
+37 & $-1/208=-1/(16\cdot13)$ & $S_{13}\equiv0$\\
 41 & $1/112=1/(16\cdot7)$ & $S_{7}\equiv0$\\
 42 & $1/544=1/(32\cdot17)$ & $S_{17}\equiv0$\\
-57 & $1/884=1/(4\cdot13\cdot17)$ & $S_{13}\equiv S_{17}\equiv0$\\
+57 & $-1/884=-1/(4\cdot13\cdot17)$ & $S_{13}\equiv S_{17}\equiv0$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -303,7 +305,7 @@ formula for them in terms of local data.  The law says where they come from.  Th
 reminiscent of Kummer's criterion: $p$ divides the class number of $\Q(\zeta_p)$ if and only if
 it divides the numerator of one of the Bernoulli numbers $B_2,B_4,\dots,B_{p-3}$, which are
 values of Dirichlet $L$-functions of powers of $\omega$.  Here $p$ divides the denominator of $r_k$ only when it divides the value
-$L(E_k,\omega^{-1},1)$, and it divides the numerator only when it divides the truncated Mahler
+$L(E_k,\omega,1)$, and it divides the numerator only when it divides the truncated Mahler
 measure $M_p(k)$.
 
 The vanishing of $S_p$ is not rare, but it usually does not signal a denominator.  In the
@@ -337,7 +339,7 @@ $\frac12$ or $\frac13$.
 If $m(k-P)=r_k\,L'(E_k,0)$ with $r_k$ rational, then for all primes $p\nmid 6Nk$ not dividing the
 denominator of $e_k$
 \[
- N\,r_k\,S_p(k)+e_k\,|k|\,M_p(k)\equiv0\pmod p .
+ r_k\,S_p(k)\equiv e_k\,|k|\,M_p(k)\pmod p .
 \]
 \end{conjecture}
 For $P=-(x+1/x+y+1/y)$ the constant terms are
@@ -463,8 +465,8 @@ $\sum_{n\le(p-1)/2}\binom{2n}{n}^2k^{-2n}\equiv a_p$.
 
 The second is about the $L$-value.  $L_p(E_k,\omega^{-1},0)$ is the integral of $x^{-1}$ against
 the Mazur--Swinnerton-Dyer measure \cite{MSD}, whose values are modular symbols; modulo $p$ it is
-$a_p^{-1}\sum_aa^{-1}[a/p]$.  The sum with $a^{-1}$ is turned into $S_p$ by the functional
-equation:
+$a_p^{-1}\sum_aa^{-1}[a/p]=a_p^{-1}S_p$.  The functional equation relates $S_p$ to the sum with
+$a$ in place of $a^{-1}$:
 
 \begin{lemma}\label{lem:fe}
 Let $E$ be an elliptic curve over $\Q$ of conductor $N$ and root number $w$, and let $p\nmid N$ be
@@ -489,7 +491,8 @@ We checked the first statement of the lemma numerically for ten curves and all $
 Putting the two facts into (P) and (C), the factors $a_p$ cancel and \eqref{eq:law} remains.
 What is not derived here is the constant: we have not traced the normalisations of the regulator
 and of the periods through \cite{As,AC,MSD}, so the value of $e_k$, and the sign, rest on the
-numerical evidence and not on this argument.  For $k=2$ statement (P) is a theorem of Asakura
+numerical evidence and not on this argument.  In particular the sign of $r_k$, which the
+congruence predicts correctly in every case, is not explained by it.  For $k=2$ statement (P) is a theorem of Asakura
 \cite{As}, using \cite{Br1} and \cite{RZ1}.\par}
 
 \subsection{Supersingular primes}\label{sec:ss}
@@ -522,9 +525,9 @@ in $\Z/p^2$
  S'&=\sum_{\substack{1\le a<p^2\\ p\nmid a}}a^{-1}\Big(\alpha^{-2}\Big[\frac a{p^2}\Big]-\alpha^{-3}\Big[\frac ap\Big]\Big).
 \end{align*}
 \begin{conjecture}\label{conj:p2}
-With $w=\pm1$ the root number of $E_k$,
+For primes $p\ge5$ not dividing $Nk$ with $a_p\not\equiv0\pmod p$,
 \[
- w\,e_k\,k\,\Big(1-\frac p\alpha\Big)M'\equiv r_k\,H'\,S'\pmod{p^2}.
+ e_k\,k\,\Big(1-\frac p\alpha\Big)M'\equiv r_k\,H'\,S'\pmod{p^2}.
 \]
 \end{conjecture}
 Modulo $p$ this is \eqref{eq:law}.  It was written down from the explanation in the previous
@@ -602,13 +605,13 @@ The congruence extends to this family.  For a prime $p\ge5$ not dividing $Nt$ le
 \[
  M_p(t)=\frac{t^{p-1}-1}{2p}-\sum_{n=1}^{(p-1)/2}\binom{2n}{n}^{2}\frac{t^{-n}}{2n}\in\F_p ,
 \]
-which is \eqref{eq:M} with $k^2$ replaced by $t$, and let $S_p(t)=\sum_aa\,[a/p]$ be the sum of
+which is \eqref{eq:M} with $k^2$ replaced by $t$, and let $S_p(t)=\sum_aa^{-1}[a/p]$ be the sum of
 minus modular symbols of $C_t$.
 \begin{conjecture}\label{conj:BG}
 Let $t\ne0,16$ be an integer, and let $N$ be the conductor of $C_t$.  If $r_t$ is rational, then
 for every prime $p\ge5$ not dividing $Nt$,
 \[
- N\,r_t\,S_p(t)+\varepsilon_t\,M_p(t)\equiv0\pmod p,\qquad \varepsilon_t=\frac{\delta\,|t|}{u_t},
+ r_t\,S_p(t)\equiv\varepsilon_t\,M_p(t)\pmod p,\qquad \varepsilon_t=\frac{\delta\,|t|}{u_t},
 \]
 where $u_t$ is the positive integer with $\Delta(C_t)=u_t^{12}\,\Delta_{\min}$, the ratio of the
 discriminant of the equation above to the minimal discriminant, and $\delta=1$ if $0<t<16$,
@@ -631,27 +634,27 @@ $\sqrt t$, and non-square positive $t$; in both cases the minus symbol is still 
 \toprule
 $t$ & $N$ & $r_t$ & $t$ & $N$ & $r_t$ & $t$ & $N$ & $r_t$\\
 \midrule
-$-24$ & 1440 & $\frac{1}{24}$ & $-3$ & 171 & $\frac{1}{4}$ & $20$ & 200 & $\frac{1}{4}$\\
-$-23$ & 20631 & $\frac{1}{224}$ & $-2$ & 24 & $\frac{3}{2}$ & $21$ & 2205 & $\frac{1}{32}$\\
-$-22$ & 18392 & $\frac{1}{272}$ & $-1$ & 17 & $2$ & $22$ & 2904 & $\frac{1}{48}$\\
-$-21$ & 16317 & $\frac{1}{160}$ & $1$ & 15 & $1$ & $23$ & 3703 & $\frac{1}{40}$\\
-$-20$ & 600 & $\frac{1}{8}$ & $2$ & 56 & $\frac{1}{4}$ & $24$ & 288 & $\frac{1}{4}$\\
-$-19$ & 12635 & $\frac{1}{144}$ & $3$ & 117 & $\frac{1}{4}$ & $25$ & 15 & $6$\\
-$-18$ & 408 & $\frac{1}{8}$ & $4$ & 24 & $1$ & $26$ & 6760 & $\frac{1}{112}$\\
-$-17$ & 9537 & $\frac{1}{96}$ & $5$ & 275 & $\frac{1}{8}$ & $27$ & 99 & $\frac{3}{4}$\\
-$-16$ & 32 & $2$ & $6$ & 360 & $\frac{1}{16}$ & $28$ & 1176 & $\frac{1}{16}$\\
-$-15$ & 6975 & $\frac{1}{96}$ & $7$ & 147 & $\frac{1}{4}$ & $29$ & 10933 & $\frac{1}{120}$\\
-$-14$ & 5880 & $\frac{1}{96}$ & $8$ & 32 & $1$ & $30$ & 12600 & $\frac{1}{192}$\\
-$-13$ & 4901 & $\frac{1}{72}$ & $9$ & 21 & $2$ & $31$ & 14415 & $\frac{1}{144}$\\
-$-12$ & 504 & $\frac{1}{8}$ & $10$ & 600 & $\frac{1}{16}$ & $32$ & 64 & $1$\\
-$-11$ & 363 & $\frac{1}{4}$ & $11$ & 605 & $\frac{1}{12}$ & $33$ & 18513 & $\frac{1}{192}$\\
-$-10$ & 2600 & $\frac{1}{48}$ & $12$ & 72 & $\frac{1}{2}$ & $34$ & 6936 & $\frac{1}{96}$\\
-$-9$ & 15 & $5$ & $13$ & 507 & $\frac{1}{8}$ & $35$ & 23275 & $\frac{1}{240}$\\
-$-8$ & 96 & $\frac{1}{2}$ & $14$ & 392 & $\frac{1}{8}$ & $36$ & 120 & $\frac{1}{2}$\\
-$-7$ & 1127 & $\frac{1}{16}$ & $15$ & 225 & $\frac{1}{4}$ & $37$ & 28749 & $\frac{1}{288}$\\
-$-6$ & 792 & $\frac{1}{16}$ & $17$ & 289 & $\frac{1}{4}$ & $38$ & 31768 & $\frac{1}{368}$\\
-$-5$ & 525 & $\frac{1}{8}$ & $18$ & 24 & $\frac{5}{2}$ & $39$ & 34983 & $\frac{1}{320}$\\
-$-4$ & 40 & $1$ & $19$ & 1083 & $\frac{1}{12}$ & $40$ & 2400 & $\frac{1}{32}$\\
+$-24$ & 1440 & $\frac{1}{24}$ & $-3$ & 171 & $\frac{1}{4}$ & $20$ & 200 & $\frac{1}{4}$ \\
+$-23$ & 20631 & $-\frac{1}{224}$ & $-2$ & 24 & $\frac{3}{2}$ & $21$ & 2205 & $\frac{1}{32}$ \\
+$-22$ & 18392 & $-\frac{1}{272}$ & $-1$ & 17 & $2$ & $22$ & 2904 & $-\frac{1}{48}$ \\
+$-21$ & 16317 & $\frac{1}{160}$ & $1$ & 15 & $1$ & $23$ & 3703 & $\frac{1}{40}$ \\
+$-20$ & 600 & $-\frac{1}{8}$ & $2$ & 56 & $\frac{1}{4}$ & $24$ & 288 & $-\frac{1}{4}$ \\
+$-19$ & 12635 & $-\frac{1}{144}$ & $3$ & 117 & $-\frac{1}{4}$ & $25$ & 15 & $6$ \\
+$-18$ & 408 & $\frac{1}{8}$ & $4$ & 24 & $1$ & $26$ & 6760 & $-\frac{1}{112}$ \\
+$-17$ & 9537 & $-\frac{1}{96}$ & $5$ & 275 & $-\frac{1}{8}$ & $27$ & 99 & $\frac{3}{4}$ \\
+$-16$ & 32 & $2$ & $6$ & 360 & $\frac{1}{16}$ & $28$ & 1176 & $\frac{1}{16}$ \\
+$-15$ & 6975 & $\frac{1}{96}$ & $7$ & 147 & $\frac{1}{4}$ & $29$ & 10933 & $\frac{1}{120}$ \\
+$-14$ & 5880 & $\frac{1}{96}$ & $8$ & 32 & $1$ & $30$ & 12600 & $-\frac{1}{192}$ \\
+$-13$ & 4901 & $\frac{1}{72}$ & $9$ & 21 & $2$ & $31$ & 14415 & $-\frac{1}{144}$ \\
+$-12$ & 504 & $-\frac{1}{8}$ & $10$ & 600 & $\frac{1}{16}$ & $32$ & 64 & $1$ \\
+$-11$ & 363 & $\frac{1}{4}$ & $11$ & 605 & $-\frac{1}{12}$ & $33$ & 18513 & $\frac{1}{192}$ \\
+$-10$ & 2600 & $-\frac{1}{48}$ & $12$ & 72 & $\frac{1}{2}$ & $34$ & 6936 & $\frac{1}{96}$ \\
+$-9$ & 15 & $5$ & $13$ & 507 & $-\frac{1}{8}$ & $35$ & 23275 & $\frac{1}{240}$ \\
+$-8$ & 96 & $\frac{1}{2}$ & $14$ & 392 & $-\frac{1}{8}$ & $36$ & 120 & $\frac{1}{2}$ \\
+$-7$ & 1127 & $\frac{1}{16}$ & $15$ & 225 & $\frac{1}{4}$ & $37$ & 28749 & $-\frac{1}{288}$ \\
+$-6$ & 792 & $-\frac{1}{16}$ & $17$ & 289 & $-\frac{1}{4}$ & $38$ & 31768 & $-\frac{1}{368}$ \\
+$-5$ & 525 & $-\frac{1}{8}$ & $18$ & 24 & $\frac{5}{2}$ & $39$ & 34983 & $\frac{1}{320}$ \\
+$-4$ & 40 & $1$ & $19$ & 1083 & $\frac{1}{12}$ & $40$ & 2400 & $\frac{1}{32}$ \\
 \bottomrule
 \end{tabular}
 \caption{$r_t=m(\sqrt t+x+1/x+y+1/y)/L'(C_t,0)$ and the conductor $N$ of $C_t$.  For the point $P$
@@ -698,7 +701,7 @@ Let
 \begin{conjecture}\label{conj:five}
 For every nonzero integer $k$ and every prime $p\ge5$ not dividing $Nk$,
 \[
- N\,r_k\,S_p(k)+\varepsilon_k\,M_p(k)\equiv0\pmod p,
+ r_k\,S_p(k)\equiv\varepsilon_k\,M_p(k)\pmod p,
 \]
 where $r_k=m^*_k/L'(E_k,0)$, and $\varepsilon_k=|k|/2$ if $-11\le k\le-1$, $\varepsilon_k=|k|$ otherwise.
 \end{conjecture}
@@ -715,26 +718,26 @@ Mahler measure.
 \toprule
 $k$ & $N$ & $r_k$ & $k$ & $N$ & $r_k$ & $k$ & $N$ & $r_k$\\
 \midrule
-$-30$ & 17070 & $\frac{1}{216}$ & $-10$ & 110 & $\frac{1}{2}$ & $11$ & 2651 & $\frac{1}{15}$\\
-$-29$ & 15109 & $\frac{1}{64}$ & $-9$ & 57 & $\frac{3}{2}$ & $12$ & 1650 & $\frac{1}{25}$\\
-$-28$ & 6650 & $\frac{1}{60}$ & $-8$ & 50 & $1$ & $13$ & 4043 & $\frac{1}{16}$\\
-$-27$ & 1293 & $\frac{1}{6}$ & $-7$ & 203 & $\frac{1}{2}$ & $14$ & 4886 & $\frac{1}{52}$\\
-$-26$ & 10114 & $\frac{1}{94}$ & $-6$ & 186 & $\frac{1}{6}$ & $15$ & 5835 & $\frac{1}{36}$\\
-$-25$ & 1745 & $\frac{1}{8}$ & $-5$ & 155 & $\frac{1}{2}$ & $16$ & 862 & $\frac{1}{8}$\\
-$-24$ & 1866 & $\frac{1}{26}$ & $-4$ & 58 & $\frac{1}{2}$ & $17$ & 8075 & $\frac{1}{35}$\\
-$-23$ & 6325 & $\frac{1}{30}$ & $-3$ & 75 & $\frac{1}{2}$ & $18$ & 3126 & $\frac{1}{36}$\\
-$-22$ & 5302 & $\frac{1}{40}$ & $-2$ & 38 & $\frac{1}{2}$ & $19$ & 10811 & $\frac{1}{56}$\\
-$-21$ & 4389 & $\frac{1}{30}$ & $-1$ & 11 & $2$ & $20$ & 6190 & $\frac{1}{58}$\\
-$-20$ & 1790 & $\frac{1}{18}$ & $1$ & 11 & $7$ & $21$ & 14091 & $\frac{1}{80}$\\
-$-19$ & 2869 & $\frac{1}{14}$ & $2$ & 50 & $1$ & $22$ & 15950 & $\frac{1}{140}$\\
-$-18$ & 150 & $\frac{1}{2}$ & $3$ & 123 & $1$ & $23$ & 17963 & $\frac{1}{60}$\\
-$-17$ & 1717 & $\frac{1}{8}$ & $4$ & 118 & $\frac{1}{2}$ & $24$ & 5034 & $\frac{1}{54}$\\
-$-16$ & 158 & $\frac{1}{2}$ & $5$ & 395 & $\frac{1}{3}$ & $25$ & 4495 & $\frac{1}{20}$\\
-$-15$ & 885 & $\frac{1}{6}$ & $6$ & 606 & $\frac{1}{11}$ & $26$ & 806 & $\frac{1}{8}$\\
-$-14$ & 574 & $\frac{1}{8}$ & $7$ & 175 & $1$ & $27$ & 3075 & $\frac{1}{15}$\\
-$-13$ & 325 & $\frac{1}{2}$ & $8$ & 302 & $\frac{1}{3}$ & $28$ & 15274 & $\frac{1}{123}$\\
-$-12$ & 66 & $1$ & $9$ & 537 & $\frac{1}{4}$ & $29$ & 33611 & $\frac{1}{120}$\\
-$-11$ & 11 & $\frac{25}{2}$ & $10$ & 2090 & $\frac{1}{25}$ & $30$ & 36870 & $\frac{1}{411}$\\
+$-30$ & 17070 & $\frac{1}{216}$ & $-10$ & 110 & $\frac{1}{2}$ & $11$ & 2651 & $-\frac{1}{15}$ \\
+$-29$ & 15109 & $-\frac{1}{64}$ & $-9$ & 57 & $\frac{3}{2}$ & $12$ & 1650 & $\frac{1}{25}$ \\
+$-28$ & 6650 & $-\frac{1}{60}$ & $-8$ & 50 & $1$ & $13$ & 4043 & $-\frac{1}{16}$ \\
+$-27$ & 1293 & $-\frac{1}{6}$ & $-7$ & 203 & $\frac{1}{2}$ & $14$ & 4886 & $-\frac{1}{52}$ \\
+$-26$ & 10114 & $-\frac{1}{94}$ & $-6$ & 186 & $\frac{1}{6}$ & $15$ & 5835 & $-\frac{1}{36}$ \\
+$-25$ & 1745 & $\frac{1}{8}$ & $-5$ & 155 & $-\frac{1}{2}$ & $16$ & 862 & $-\frac{1}{8}$ \\
+$-24$ & 1866 & $\frac{1}{26}$ & $-4$ & 58 & $\frac{1}{2}$ & $17$ & 8075 & $\frac{1}{35}$ \\
+$-23$ & 6325 & $-\frac{1}{30}$ & $-3$ & 75 & $\frac{1}{2}$ & $18$ & 3126 & $\frac{1}{36}$ \\
+$-22$ & 5302 & $\frac{1}{40}$ & $-2$ & 38 & $\frac{1}{2}$ & $19$ & 10811 & $\frac{1}{56}$ \\
+$-21$ & 4389 & $\frac{1}{30}$ & $-1$ & 11 & $2$ & $20$ & 6190 & $-\frac{1}{58}$ \\
+$-20$ & 1790 & $-\frac{1}{18}$ & $1$ & 11 & $7$ & $21$ & 14091 & $-\frac{1}{80}$ \\
+$-19$ & 2869 & $-\frac{1}{14}$ & $2$ & 50 & $1$ & $22$ & 15950 & $-\frac{1}{140}$ \\
+$-18$ & 150 & $\frac{1}{2}$ & $3$ & 123 & $-1$ & $23$ & 17963 & $\frac{1}{60}$ \\
+$-17$ & 1717 & $-\frac{1}{8}$ & $4$ & 118 & $\frac{1}{2}$ & $24$ & 5034 & $-\frac{1}{54}$ \\
+$-16$ & 158 & $\frac{1}{2}$ & $5$ & 395 & $\frac{1}{3}$ & $25$ & 4495 & $-\frac{1}{20}$ \\
+$-15$ & 885 & $-\frac{1}{6}$ & $6$ & 606 & $\frac{1}{11}$ & $26$ & 806 & $\frac{1}{8}$ \\
+$-14$ & 574 & $\frac{1}{8}$ & $7$ & 175 & $-1$ & $27$ & 3075 & $-\frac{1}{15}$ \\
+$-13$ & 325 & $\frac{1}{2}$ & $8$ & 302 & $-\frac{1}{3}$ & $28$ & 15274 & $\frac{1}{123}$ \\
+$-12$ & 66 & $1$ & $9$ & 537 & $\frac{1}{4}$ & $29$ & 33611 & $-\frac{1}{120}$ \\
+$-11$ & 11 & $\frac{25}{2}$ & $10$ & 2090 & $\frac{1}{25}$ & $30$ & 36870 & $\frac{1}{411}$ \\
 \bottomrule
 \end{tabular}
 \caption{The family $(x+y+1)(x+1)(y+1)+kxy$ with a point of order $5$: conductor $N$ and
@@ -761,7 +764,7 @@ $r_k$ & $1$ & $\frac12$ & $1$ & $2$ & $\frac12$ & $\frac12$ & $6$
 \end{center}
 The other eight, whose table rows are multiples of $(1;-8,10)$, are the curves $2$-isogenous to
 $E_k$ for $k=-3,-16,-9,-64,-5,-24,-17,-10$ (entries 66B, 90A, 102B, 126E, 130F, 138G, 170I, 180D);
-there $r_k=1$, except $r_{-10}=\frac12$ for 180D, whose row is $(1;-16,20)$.  The two entries with
+there $|r_k|=1$, except $|r_{-10}|=\frac12$ for 180D, whose row is $(1;-16,20)$.  The two entries with
 $d=6$ and no relation, 114B and 126C, are not in the family.
 
 With $c_n=\sum_j\binom nj^3$ the Franel numbers \eqref{eq:cfranel} and
@@ -770,7 +773,7 @@ With $c_n=\sum_j\binom nj^3$ the Franel numbers \eqref{eq:cfranel} and
 \]
 the congruence
 \[
- N\,r_k\,S_p(k)+\varepsilon_k\,M_p(k)\equiv0\pmod p
+ r_k\,S_p(k)\equiv\varepsilon_k\,M_p(k)\pmod p
 \]
 holds with $\varepsilon_k=|k|/2$ if $1\le k\le7$ or $8\mid k$, and $\varepsilon_k=|k|$ otherwise.  We
 tested $63$ values of $k$ between $-64$ and $48$ and all $p<100$: $1331$ cases, no failures
@@ -784,27 +787,27 @@ $k=-64,\pm32,\pm40,48$.
 \toprule
 $k$ & $N$ & $r_k$ & $k$ & $N$ & $r_k$ & $k$ & $N$ & $r_k$\\
 \midrule
-$-64$ & 126 & $1$ & $-12$ & 660 & $\frac{1}{6}$ & $13$ & 910 & $\frac{1}{6}$\\
-$-40$ & 1170 & $\frac{1}{6}$ & $-11$ & 2090 & $\frac{1}{12}$ & $14$ & 1260 & $\frac{1}{12}$\\
-$-32$ & 310 & $\frac{1}{2}$ & $-10$ & 180 & $\frac{1}{2}$ & $15$ & 210 & $\frac{1}{2}$\\
-$-30$ & 33060 & $\frac{1}{288}$ & $-9$ & 102 & $1$ & $16$ & 34 & $3$\\
-$-29$ & 15022 & $\frac{1}{66}$ & $-8$ & 14 & $10$ & $17$ & 306 & $\frac{1}{2}$\\
-$-28$ & 252 & $\frac{1}{2}$ & $-7$ & 630 & $\frac{1}{6}$ & $18$ & 1140 & $\frac{1}{12}$\\
-$-27$ & 2730 & $\frac{1}{18}$ & $-6$ & 420 & $\frac{1}{6}$ & $19$ & 2090 & $\frac{1}{12}$\\
-$-26$ & 4420 & $\frac{1}{24}$ & $-5$ & 130 & $1$ & $20$ & 1260 & $\frac{1}{12}$\\
-$-25$ & 990 & $\frac{1}{6}$ & $-4$ & 36 & $2$ & $21$ & 6006 & $\frac{1}{48}$\\
-$-24$ & 138 & $1$ & $-3$ & 66 & $1$ & $22$ & 7084 & $\frac{1}{48}$\\
-$-23$ & 15686 & $\frac{1}{84}$ & $-2$ & 20 & $3$ & $23$ & 2070 & $\frac{1}{12}$\\
-$-22$ & 13860 & $\frac{1}{108}$ & $1$ & 14 & $1$ & $24$ & 30 & $5$\\
-$-21$ & 6090 & $\frac{1}{42}$ & $2$ & 36 & $\frac{1}{2}$ & $25$ & 2210 & $\frac{1}{12}$\\
-$-20$ & 2660 & $\frac{1}{18}$ & $3$ & 30 & $1$ & $26$ & 468 & $\frac{1}{4}$\\
-$-19$ & 342 & $\frac{1}{2}$ & $4$ & 20 & $2$ & $27$ & 798 & $\frac{1}{6}$\\
-$-18$ & 2652 & $\frac{1}{24}$ & $5$ & 90 & $\frac{1}{2}$ & $28$ & 4060 & $\frac{1}{24}$\\
-$-17$ & 170 & $1$ & $6$ & 84 & $\frac{1}{2}$ & $29$ & 18270 & $\frac{1}{108}$\\
-$-16$ & 90 & $1$ & $7$ & 14 & $6$ & $30$ & 20460 & $\frac{1}{168}$\\
-$-15$ & 4830 & $\frac{1}{42}$ & $10$ & 220 & $\frac{1}{2}$ & $32$ & 198 & $\frac{1}{2}$\\
-$-14$ & 4004 & $\frac{1}{30}$ & $11$ & 198 & $\frac{1}{2}$ & $40$ & 410 & $\frac{1}{2}$\\
-$-13$ & 1638 & $\frac{1}{12}$ & $12$ & 156 & $\frac{1}{2}$ & $48$ & 210 & $\frac{1}{2}$\\
+$-64$ & 126 & $1$ & $-12$ & 660 & $-\frac{1}{6}$ & $13$ & 910 & $-\frac{1}{6}$ \\
+$-40$ & 1170 & $-\frac{1}{6}$ & $-11$ & 2090 & $-\frac{1}{12}$ & $14$ & 1260 & $-\frac{1}{12}$ \\
+$-32$ & 310 & $-\frac{1}{2}$ & $-10$ & 180 & $\frac{1}{2}$ & $15$ & 210 & $\frac{1}{2}$ \\
+$-30$ & 33060 & $-\frac{1}{288}$ & $-9$ & 102 & $1$ & $16$ & 34 & $3$ \\
+$-29$ & 15022 & $\frac{1}{66}$ & $-8$ & 14 & $10$ & $17$ & 306 & $-\frac{1}{2}$ \\
+$-28$ & 252 & $\frac{1}{2}$ & $-7$ & 630 & $\frac{1}{6}$ & $18$ & 1140 & $\frac{1}{12}$ \\
+$-27$ & 2730 & $\frac{1}{18}$ & $-6$ & 420 & $\frac{1}{6}$ & $19$ & 2090 & $\frac{1}{12}$ \\
+$-26$ & 4420 & $-\frac{1}{24}$ & $-5$ & 130 & $-1$ & $20$ & 1260 & $\frac{1}{12}$ \\
+$-25$ & 990 & $\frac{1}{6}$ & $-4$ & 36 & $2$ & $21$ & 6006 & $\frac{1}{48}$ \\
+$-24$ & 138 & $1$ & $-3$ & 66 & $1$ & $22$ & 7084 & $\frac{1}{48}$ \\
+$-23$ & 15686 & $-\frac{1}{84}$ & $-2$ & 20 & $3$ & $23$ & 2070 & $\frac{1}{12}$ \\
+$-22$ & 13860 & $\frac{1}{108}$ & $1$ & 14 & $1$ & $24$ & 30 & $5$ \\
+$-21$ & 6090 & $-\frac{1}{42}$ & $2$ & 36 & $\frac{1}{2}$ & $25$ & 2210 & $-\frac{1}{12}$ \\
+$-20$ & 2660 & $-\frac{1}{18}$ & $3$ & 30 & $1$ & $26$ & 468 & $\frac{1}{4}$ \\
+$-19$ & 342 & $-\frac{1}{2}$ & $4$ & 20 & $2$ & $27$ & 798 & $\frac{1}{6}$ \\
+$-18$ & 2652 & $\frac{1}{24}$ & $5$ & 90 & $\frac{1}{2}$ & $28$ & 4060 & $-\frac{1}{24}$ \\
+$-17$ & 170 & $1$ & $6$ & 84 & $\frac{1}{2}$ & $29$ & 18270 & $-\frac{1}{108}$ \\
+$-16$ & 90 & $1$ & $7$ & 14 & $6$ & $30$ & 20460 & $-\frac{1}{168}$ \\
+$-15$ & 4830 & $\frac{1}{42}$ & $10$ & 220 & $-\frac{1}{2}$ & $32$ & 198 & $\frac{1}{2}$ \\
+$-14$ & 4004 & $\frac{1}{30}$ & $11$ & 198 & $\frac{1}{2}$ & $40$ & 410 & $\frac{1}{2}$ \\
+$-13$ & 1638 & $-\frac{1}{12}$ & $12$ & 156 & $\frac{1}{2}$ & $48$ & 210 & $\frac{1}{2}$ \\
 \bottomrule
 \end{tabular}
 \caption{The family $(1+x)(1+y)(x+y)-kxy$ with a point of order $6$: conductor $N$ and
@@ -824,7 +827,7 @@ is the Hesse cubic itself at $k=2$, where the point of order $3$ gives no relati
 \[
  M_p(k)=\frac{k^{p-1}-1}{p}-\sum_{1\le n<p/3}\frac{(3n)!}{n!^3}\,\frac{k^{-3n}}{3n}\in\F_p ,
 \]
-and the congruence $N\,r_k\,S_p(k)+\varepsilon_k\,M_p(k)\equiv0$ holds with
+and the congruence $r_k\,S_p(k)\equiv\varepsilon_k\,M_p(k)$ holds with
 $\varepsilon_k=\delta\,|k|$: we tested $-30\le k\le30$ ($k\ne0,3$) and $p<100$, $1231$ cases with
 no failures (Table \ref{tab:three}).
 
@@ -834,26 +837,26 @@ no failures (Table \ref{tab:three}).
 \toprule
 $k$ & $N$ & $r_k$ & $k$ & $N$ & $r_k$ & $k$ & $N$ & $r_k$\\
 \midrule
-$-30$ & 27027 & $\frac{1}{189}$ & $-10$ & 1027 & $\frac{1}{8}$ & $12$ & 189 & $1$\\
-$-29$ & 1526 & $\frac{1}{9}$ & $-9$ & 378 & $\frac{1}{3}$ & $13$ & 2170 & $\frac{1}{9}$\\
-$-28$ & 21979 & $\frac{1}{131}$ & $-8$ & 77 & $1$ & $14$ & 2717 & $\frac{1}{9}$\\
-$-27$ & 19710 & $\frac{1}{108}$ & $-7$ & 370 & $\frac{1}{3}$ & $15$ & 1674 & $\frac{1}{6}$\\
-$-26$ & 17603 & $\frac{1}{128}$ & $-6$ & 27 & $3$ & $16$ & 4069 & $\frac{1}{16}$\\
-$-25$ & 7826 & $\frac{1}{36}$ & $-5$ & 38 & $2$ & $17$ & 4886 & $\frac{1}{15}$\\
-$-24$ & 171 & $1$ & $-4$ & 91 & $1$ & $18$ & 5805 & $\frac{1}{21}$\\
-$-23$ & 12194 & $\frac{1}{99}$ & $-3$ & 54 & $1$ & $19$ & 854 & $\frac{1}{3}$\\
-$-22$ & 2135 & $\frac{1}{12}$ & $-2$ & 35 & $1$ & $20$ & 7973 & $\frac{1}{24}$\\
-$-21$ & 2322 & $\frac{1}{15}$ & $-1$ & 14 & $2$ & $21$ & 1026 & $\frac{1}{3}$\\
-$-20$ & 8027 & $\frac{1}{64}$ & $1$ & 26 & $1$ & $22$ & 10621 & $\frac{1}{48}$\\
-$-19$ & 6886 & $\frac{1}{33}$ & $2$ & 19 & $3$ & $23$ & 6070 & $\frac{1}{15}$\\
-$-18$ & 5859 & $\frac{1}{57}$ & $4$ & 37 & $3$ & $24$ & 13797 & $\frac{1}{54}$\\
-$-17$ & 2470 & $\frac{1}{18}$ & $5$ & 14 & $14$ & $25$ & 15598 & $\frac{1}{48}$\\
-$-16$ & 4123 & $\frac{1}{24}$ & $6$ & 189 & $1$ & $26$ & 17549 & $\frac{1}{45}$\\
-$-15$ & 378 & $\frac{1}{3}$ & $7$ & 158 & $1$ & $27$ & 4914 & $\frac{1}{18}$\\
-$-14$ & 2771 & $\frac{1}{21}$ & $8$ & 485 & $\frac{1}{2}$ & $28$ & 4385 & $\frac{1}{14}$\\
-$-13$ & 278 & $\frac{1}{2}$ & $9$ & 702 & $\frac{1}{3}$ & $29$ & 24362 & $\frac{1}{57}$\\
-$-12$ & 1755 & $\frac{1}{15}$ & $10$ & 973 & $\frac{1}{5}$ & $30$ & 333 & $1$\\
-$-11$ & 1358 & $\frac{1}{12}$ & $11$ & 326 & $1$ &  & & \\
+$-30$ & 27027 & $\frac{1}{189}$ & $-10$ & 1027 & $-\frac{1}{8}$ & $12$ & 189 & $1$ \\
+$-29$ & 1526 & $-\frac{1}{9}$ & $-9$ & 378 & $-\frac{1}{3}$ & $13$ & 2170 & $-\frac{1}{9}$ \\
+$-28$ & 21979 & $-\frac{1}{131}$ & $-8$ & 77 & $1$ & $14$ & 2717 & $-\frac{1}{9}$ \\
+$-27$ & 19710 & $-\frac{1}{108}$ & $-7$ & 370 & $\frac{1}{3}$ & $15$ & 1674 & $-\frac{1}{6}$ \\
+$-26$ & 17603 & $\frac{1}{128}$ & $-6$ & 27 & $3$ & $16$ & 4069 & $-\frac{1}{16}$ \\
+$-25$ & 7826 & $\frac{1}{36}$ & $-5$ & 38 & $2$ & $17$ & 4886 & $-\frac{1}{15}$ \\
+$-24$ & 171 & $-1$ & $-4$ & 91 & $-1$ & $18$ & 5805 & $-\frac{1}{21}$ \\
+$-23$ & 12194 & $\frac{1}{99}$ & $-3$ & 54 & $1$ & $19$ & 854 & $-\frac{1}{3}$ \\
+$-22$ & 2135 & $-\frac{1}{12}$ & $-2$ & 35 & $1$ & $20$ & 7973 & $-\frac{1}{24}$ \\
+$-21$ & 2322 & $-\frac{1}{15}$ & $-1$ & 14 & $2$ & $21$ & 1026 & $-\frac{1}{3}$ \\
+$-20$ & 8027 & $\frac{1}{64}$ & $1$ & 26 & $1$ & $22$ & 10621 & $\frac{1}{48}$ \\
+$-19$ & 6886 & $\frac{1}{33}$ & $2$ & 19 & $3$ & $23$ & 6070 & $\frac{1}{15}$ \\
+$-18$ & 5859 & $\frac{1}{57}$ & $4$ & 37 & $3$ & $24$ & 13797 & $\frac{1}{54}$ \\
+$-17$ & 2470 & $-\frac{1}{18}$ & $5$ & 14 & $14$ & $25$ & 15598 & $\frac{1}{48}$ \\
+$-16$ & 4123 & $\frac{1}{24}$ & $6$ & 189 & $-1$ & $26$ & 17549 & $-\frac{1}{45}$ \\
+$-15$ & 378 & $\frac{1}{3}$ & $7$ & 158 & $1$ & $27$ & 4914 & $\frac{1}{18}$ \\
+$-14$ & 2771 & $\frac{1}{21}$ & $8$ & 485 & $\frac{1}{2}$ & $28$ & 4385 & $\frac{1}{14}$ \\
+$-13$ & 278 & $\frac{1}{2}$ & $9$ & 702 & $-\frac{1}{3}$ & $29$ & 24362 & $-\frac{1}{57}$ \\
+$-12$ & 1755 & $-\frac{1}{15}$ & $10$ & 973 & $-\frac{1}{5}$ & $30$ & 333 & $-1$ \\
+$-11$ & 1358 & $-\frac{1}{12}$ & $11$ & 326 & $1$ &  &  &  \\
 \bottomrule
 \end{tabular}
 \caption{The family $y^2+kxy+y=x^3$ with a point of order $3$: conductor $N$ and
@@ -909,7 +912,7 @@ $R$:
 For every integer $d\ne0,1$ and every prime $p\ge5$ not dividing $Nd$ or the denominator of
 $R(1/d)$,
 \[
- N\,r_d\,S_p(d)+\frac{\delta\,d^2}{2}\,M_p(d)\equiv0\pmod p ,
+ r_d\,S_p(d)\equiv\frac{\delta\,d^2}{2}\,M_p(d)\pmod p ,
 \]
 where $\delta$ is the number of connected components of $E_d(\mathbb R)$.
 \end{conjecture}
@@ -928,19 +931,19 @@ tried.
 \toprule
 $d$ & $N$ & $r_d$ & $d$ & $N$ & $r_d$ & $d$ & $N$ & $r_d$\\
 \midrule
-$-20$ & 2372790 & $\frac{1}{3870}$ & $-7$ & 10766 & $\frac{1}{15}$ & $8$ & 574 & $2$\\
-$-19$ & 1869790 & $\frac{1}{1918}$ & $-6$ & 22386 & $\frac{1}{49}$ & $9$ & 762 & $1$\\
-$-18$ & 970482 & $\frac{1}{1562}$ & $-5$ & 10470 & $\frac{1}{27}$ & $10$ & 7530 & $\frac{1}{10}$\\
-$-17$ & 745518 & $\frac{1}{1166}$ & $-4$ & 2110 & $\frac{1}{4}$ & $11$ & 46090 & $\frac{1}{36}$\\
-$-16$ & 211582 & $\frac{1}{224}$ & $-3$ & 678 & $\frac{1}{2}$ & $12$ & 42042 & $\frac{1}{42}$\\
-$-15$ & 157470 & $\frac{1}{280}$ & $-2$ & 294 & $1$ & $13$ & 71058 & $\frac{1}{68}$\\
-$-14$ & 920010 & $\frac{1}{1659}$ & $-1$ & 26 & $13$ & $14$ & 226954 & $\frac{1}{140}$\\
-$-13$ & 657566 & $\frac{1}{772}$ & $2$ & 26 & $5$ & $15$ & 346710 & $\frac{1}{364}$\\
-$-12$ & 229242 & $\frac{1}{389}$ & $3$ & 174 & $1$ & $16$ & 63870 & $\frac{1}{60}$\\
-$-11$ & 155298 & $\frac{1}{273}$ & $4$ & 258 & $1$ & $17$ & 91358 & $\frac{1}{48}$\\
-$-10$ & 4730 & $\frac{1}{6}$ & $5$ & 490 & $1$ & $18$ & 339762 & $\frac{1}{306}$\\
-$-9$ & 42630 & $\frac{1}{84}$ & $6$ & 1230 & $\frac{1}{3}$ & $19$ & 463638 & $\frac{1}{364}$\\
-$-8$ & 6378 & $\frac{1}{12}$ & $7$ & 546 & $1$ & $20$ & 71630 & $\frac{1}{42}$\\
+$-20$ & 2372790 & $\frac{1}{3870}$ & $-7$ & 10766 & $-\frac{1}{15}$ & $8$ & 574 & $-2$ \\
+$-19$ & 1869790 & $-\frac{1}{1918}$ & $-6$ & 22386 & $\frac{1}{49}$ & $9$ & 762 & $1$ \\
+$-18$ & 970482 & $-\frac{1}{1562}$ & $-5$ & 10470 & $\frac{1}{27}$ & $10$ & 7530 & $\frac{1}{10}$ \\
+$-17$ & 745518 & $-\frac{1}{1166}$ & $-4$ & 2110 & $\frac{1}{4}$ & $11$ & 46090 & $\frac{1}{36}$ \\
+$-16$ & 211582 & $-\frac{1}{224}$ & $-3$ & 678 & $\frac{1}{2}$ & $12$ & 42042 & $-\frac{1}{42}$ \\
+$-15$ & 157470 & $-\frac{1}{280}$ & $-2$ & 294 & $1$ & $13$ & 71058 & $-\frac{1}{68}$ \\
+$-14$ & 920010 & $\frac{1}{1659}$ & $-1$ & 26 & $13$ & $14$ & 226954 & $\frac{1}{140}$ \\
+$-13$ & 657566 & $-\frac{1}{772}$ & $2$ & 26 & $5$ & $15$ & 346710 & $\frac{1}{364}$ \\
+$-12$ & 229242 & $\frac{1}{389}$ & $3$ & 174 & $1$ & $16$ & 63870 & $-\frac{1}{60}$ \\
+$-11$ & 155298 & $\frac{1}{273}$ & $4$ & 258 & $1$ & $17$ & 91358 & $-\frac{1}{48}$ \\
+$-10$ & 4730 & $-\frac{1}{6}$ & $5$ & 490 & $1$ & $18$ & 339762 & $\frac{1}{306}$ \\
+$-9$ & 42630 & $\frac{1}{84}$ & $6$ & 1230 & $\frac{1}{3}$ & $19$ & 463638 & $-\frac{1}{364}$ \\
+$-8$ & 6378 & $-\frac{1}{12}$ & $7$ & 546 & $1$ & $20$ & 71630 & $-\frac{1}{42}$ \\
 \bottomrule
 \end{tabular}
 \caption{The universal curve with a point of order $7$: conductor $N$ and $r_d=m^*_d/L'(E_d,0)$,
@@ -1014,8 +1017,8 @@ $(a,1)$ of $Q_v$ correspond to the differentials $(1+vx)^{a-1}dx/(v^2(2y+f))$.
 
 For genus $1$ this construction gives nothing new but can be tested: on the curves
 $y^2+(2x^2+vx+1)y+x^4=0$, $v=\pm1,\pm2,\pm3,5,6,7$, the coefficient of $X^pY^p$ in the Frobenius
-difference of the analogous polynomial, divided by $N\,S_p$, is a fixed rational number for all
-primes $p<60$ ($-4,-8,-24,-60,-6,-7$ for $v=1,2,3,5,6,7$), with $S_p$ the sum of modular symbols.
+difference of the analogous polynomial, divided by $S_p$, is a fixed rational number for all
+primes $p<60$ ($4,8,24,60,6,7$ for $v=1,2,3,5,6,7$), with $S_p$ the sum of modular symbols.
 
 \subsection{The observation}
 For both curves and all primes tested,
@@ -1085,12 +1088,12 @@ print('recognised     =', reg['rational'])
 \end{verbatim}
 The output is
 \begin{verbatim}
-predicted r_13 = 1/4
+predicted r_13 = -1/4
 primes used    = [7, 11, 19, 23, 29, 31, 37, 41]
 conductor      = 663
-regulator/L'   = 0.250000000000001
-Mahler/L'      = 0.250000000000001
-recognised     = 1/4
+regulator/L'   = -0.250000000000001
+Mahler/L'      = -0.250000000000001
+recognised     = -1/4
 \end{verbatim}
 The primes $13$ and $17$ are missing because they divide the conductor $663=3\cdot13\cdot17$,
 and $5$ is missing because $S_5(13)\equiv M_5(13)\equiv0$, one of the cases of simultaneous

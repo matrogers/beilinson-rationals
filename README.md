@@ -87,12 +87,12 @@ The virtual environment must be created with Sage's own Python and must see Sage
 ```python
 from beilinson_rationals import predict, numeric
 
-predict('boyd', 13)                         # 1/4   from the congruences
-numeric('boyd', 13)                         # 1/4   regulator / L'(E,0)
-numeric('boyd', 13, source='mahler')        # 1/4   Mahler measure / L'(E,0)
+predict('boyd', 13)                         # -1/4  from the congruences
+numeric('boyd', 13)                         # -1/4  regulator / L'(E,0)
+numeric('boyd', 13, source='mahler')        # -1/4  Mahler measure / L'(E,0)
 
 r, primes = predict('boyd', 13, details=True)
-# r = 1/4, primes = [7, 11, 19, 23, 29, 31, 37, 41]
+# r = -1/4, primes = [7, 11, 19, 23, 29, 31, 37, 41]
 
 numeric('order7', 6, details=True)
 # {'ratio': 0.333333333333333, 'rational': 1/3, 'error': ..., 'conductor': 1230, 'Lprime': ..., 'source': 'regulator'}
@@ -102,12 +102,12 @@ numeric('order7', 6, details=True)
 
     python examples/example_k13.py
 
-    predicted r_13 = 1/4
+    predicted r_13 = -1/4
     primes used    = [7, 11, 19, 23, 29, 31, 37, 41]
     conductor      = 663
-    regulator/L'   = 0.250000000000001
-    Mahler/L'      = 0.250000000000001
-    recognised     = 1/4
+    regulator/L'   = -0.250000000000001
+    Mahler/L'      = -0.250000000000001
+    recognised     = -1/4
 
 ### From the command line
 
@@ -127,8 +127,8 @@ numeric('order7', 6, details=True)
 (Boyd's family for `k ≤ 70`, the order 3, 4, 5, 6 and 7 families, and the Hesse family). The same data are in
 `tables/*.csv` with columns `parameter, conductor, curve, root_number, r`.
 
-Sign convention: `L'(E,0)` here means the positive number `N·L(E,2)/(4π²)`, so every `r` is positive. Boyd uses the true
-derivative, which carries the root number `w`; his rational number is `w·r`, negative exactly where `root_number` is −1.
+Sign convention: `L'(E,0)` is the true derivative, `w·N·L(E,2)/(4π²)` with `w` the root number. Regulators and Mahler
+measures are positive, so `r` is negative exactly where `root_number` is −1, as in Boyd's tables.
 
 To recompute everything and compare with the tables:
 
@@ -144,9 +144,9 @@ It prints one line per row and ends with `PASS` or `FAIL` (nonzero exit status o
 
 For a prime `p ≥ 5` of good reduction the conjectural congruence is
 
-    N · r · S_p + ε · M_p ≡ 0  (mod p)
+    r · S_p ≡ ε · M_p  (mod p)
 
-where `N` is the conductor, `S_p = Σ a·[a/p]` is a sum of minus modular symbols of the curve, `M_p` is a finite sum
+where `S_p = Σ [a/p]/a` is a sum of minus modular symbols of the curve, `M_p` is a finite sum
 attached to the family (a truncated Mahler measure series, equivalently a coefficient of a Frobenius difference), and
 `ε` is a normalising constant. Whenever `S_p ≠ 0` this gives `r mod p`. Residues are combined by the Chinese remainder
 theorem and `r` is recovered by rational reconstruction; the answer is accepted when `confirm` further primes do not
