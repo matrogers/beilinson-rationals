@@ -1,6 +1,10 @@
 # boyd-padic
 
-Version 0.1.0
+[![version](https://img.shields.io/badge/version-0.1.0-blue.svg)](CHANGELOG.md)
+[![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](pyproject.toml)
+[![SageMath](https://img.shields.io/badge/SageMath-10.9-orange.svg)](https://www.sagemath.org)
+[![paper](https://img.shields.io/badge/paper-PDF-red.svg)](paper/boyd_congruences.pdf)
 
 Predict the rational numbers in Boyd's Mahler measure conjectures, and in the Bloch–Grayson tables of elliptic
 dilogarithms, from congruences modulo primes.
