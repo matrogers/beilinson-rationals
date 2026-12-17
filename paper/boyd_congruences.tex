@@ -1,0 +1,1112 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Q}{\mathbb{Q}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\sym}[1]{\Big[\frac{#1}{p}\Big]}
+\begin{document}
+\title[Predicting the rational numbers in Beilinson's conjecture]{Predicting the rational numbers in Beilinson's conjecture for elliptic curves}
+\author{Mathew Rogers}
+\date{December 2026 (draft)}
+\begin{abstract}
+Beilinson's conjecture predicts that the regulator of an element of $K_2$ of an elliptic curve
+$E$ over $\Q$ is a rational multiple of $L'(E,0)$, but it does not say which rational number.
+Boyd's conjecture $m(k+x+1/x+y+1/y)=r_k\,L'(E_k,0)$ is the best known special case.  We observe
+that $r_k$ modulo a prime $p$ is a ratio of two finite sums: a truncation of the series for the
+Mahler measure, which is a coefficient of a Frobenius difference of the polynomial, and a sum of
+modular symbols of $E_k$.  This holds in all $2787$ cases we tested, at ordinary and at
+supersingular primes, and it gives a prediction for $r_k$ by finite arithmetic.  The same
+congruence describes the rational numbers attached to elliptic dilogarithms of torsion points of
+order $3$ to $7$, including $32$ of the $36$ relations in the tables of Bloch and Grayson.  A
+first experiment suggests an analogue for curves of genus $2$.  All the congruences are
+conjectural.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $E$ be an elliptic curve over $\Q$ of conductor $N$.  Beilinson's conjecture \cite{Be}, in the
+form corrected by Bloch and Grayson \cite{BG}, concerns the group $K_2(E)_{\Z}$ of elements of
+$K_2$ of the function field of $E$ whose tame symbols vanish and which extend to a regular model
+of $E$ over $\Z$.  There is a regulator map from this group to $\mathbb R$, and the conjecture says
+that the group has rank one and that for every non-torsion element $\xi$
+\begin{equation}\label{eq:beilinson}
+ \operatorname{reg}(\xi)=r\,L'(E,0),\qquad r\in\Q^\times .
+\end{equation}
+By the functional equation $L'(E,0)=N\,L(E,2)/(4\pi^2)$, so this is a formula for $L(E,2)$.  The
+conjecture explains why $r$ should be rational, but it does not say what it is.
+
+The best known examples come from Mahler measures.  The Mahler measure of a Laurent polynomial
+$P(x,y)$ is the average of $\log|P|$ over the torus:
+\[
+ m(P)=\frac1{(2\pi i)^2}\int_{|x|=|y|=1}\log|P(x,y)|\,\frac{dx}{x}\frac{dy}{y}.
+\]
+Deninger \cite{De} observed that when $P=0$ is an elliptic curve $E$, the number $m(P)$ is often
+the regulator of the element $\{x,y\}$ of $K_2(E)$.  Boyd then carried out a large numerical
+study \cite{Bo} and found hundreds of identities of the form \eqref{eq:beilinson}.  His first
+family is the following.  Let $k$ be a positive integer, $k\ne4$, let
+\[
+ P_k(x,y)=k+x+\frac1x+y+\frac1y ,
+\]
+and let $E_k: y^2=x^3+(k^2-8)x^2+16x$, an elliptic curve isomorphic to the curve $P_k=0$.  Boyd
+conjectured that
+\begin{equation}\label{eq:boyd}
+ m(P_k)=r_k\,L'(E_k,0),\qquad r_k\in\Q .
+\end{equation}
+This is the case $E=E_k$, $\xi=\{x,y\}$ of \eqref{eq:beilinson}; see \cite{RV}.  It is proved for a
+handful of $k$ (see \cite{BZ}) and open in general.
+
+Boyd remarked that the conjectures ``express no opinion about the value of the rational
+number''.  In every other respect the identities are completely explicit, so the numbers $r_k$ are
+the one part of Boyd's conjectures for which there is no prediction at all.  They look irregular:
+$r_5=6$, $r_7=\frac12$, $r_{16}=11$, $r_{33}=\frac1{204}$, $r_{42}=\frac1{544}$.
+Table \ref{tab:rk} lists them for $k\le70$.  Numerical studies of such rational numbers include
+\cite{BG,Bo,RV,DJZ,ABLR}.
+
+In this note we report that $r_k$ can be predicted one prime at a time.  For each prime $p$ there
+are two finite sums, one built from the polynomial and one from the modular form of $E_k$, whose
+ratio is $r_k$ modulo $p$.  A rational number of bounded height is determined by its residues
+modulo enough primes (Section \ref{sec:evidence}), so this predicts $r_k$ by finite arithmetic,
+without evaluating either the Mahler measure or the $L$-function.  We have no proof, and the
+congruence does not prove \eqref{eq:boyd}; but it can be checked exactly in any given case, and
+we have checked it in a few thousand.
+
+To state it, recall that for $k>4$
+\begin{equation}\label{eq:series}
+ m(P_k)=\log k-\sum_{n\ge1}\binom{2n}{n}^{2}\frac{k^{-2n}}{2n}.
+\end{equation}
+Fix a prime $p\ge5$ not dividing $Nk$.  We define two elements of $\F_p$.  The first is the series
+\eqref{eq:series} cut off at $n=(p-1)/2$, with $\log k$ replaced by a Fermat quotient:
+\begin{equation}\label{eq:M}
+ M_p(k)=\frac{k^{p-1}-1}{p}-\sum_{n=1}^{(p-1)/2}\binom{2n}{n}^{2}\frac{k^{-2n}}{2n}.
+\end{equation}
+The second is a sum of modular symbols of $E_k$ (defined in Section \ref{sec:symbols}):
+\begin{equation}\label{eq:T}
+ S_p(k)=\sum_{a=1}^{p-1}a\,\sym{a}.
+\end{equation}
+
+\begin{conjecture}\label{conj:main}
+Suppose $r_k$ is rational, and write $r_k=a_k/b_k$ in lowest terms.  Then for every prime $p\ge5$
+not dividing $Nk$,
+\begin{equation}\label{eq:lawab}
+ N\,a_k\,S_p(k)+b_k\,e_k\,k\,M_p(k)\equiv0\pmod p ,
+\end{equation}
+where $e_k=\frac12$ if $k\le3$ or $16\mid k$, and $e_k=1$ otherwise.
+\end{conjecture}
+
+When $p$ does not divide $b_k$ this says
+\begin{equation}\label{eq:law}
+ N\,r_k\,S_p(k)+e_k\,k\,M_p(k)\equiv0\pmod p ,
+\end{equation}
+and we write the congruence in this shorter form from now on, here and for the other families,
+with the understanding that it is to be multiplied by the denominator of $r$ when $p$ divides
+that denominator.  (The modular symbols are $p$-integral in every case we computed.)
+
+Both sums are elementary to compute: $M_p$ takes $p/2$ multiplications, and the modular symbols in
+$S_p$ are produced by standard software.  Nothing transcendental enters.  The two sides of
+\eqref{eq:boyd} have each been replaced by a finite shadow: $M_p$ is the series for the Mahler
+measure with its tail removed, and $S_p$, as we explain below, is a value of the $L$-function of
+$E_k$ twisted by a character of conductor $p$.  Whenever $S_p(k)\not\equiv0$ the law can be solved
+for $r_k$:
+\[
+ r_k\equiv-\frac{e_k\,k\,M_p(k)}{N\,S_p(k)}\pmod p .
+\]
+The factor $e_k$ is only a normalisation: it is the ratio of two periods of $E_k$
+(Section \ref{sec:symbols}).
+
+\subsection*{Example: $k=7$}
+Here $N=231$ and Boyd's value is $r_7=\frac12$; the identity \eqref{eq:boyd} is not proved.
+\begin{center}
+\begin{tabular}{r|rrrrrrrrrrrrr}
+$p$ & 5&13&17&19&23&29&31&37&41&43&47&53&59\\\hline
+$M_p$ & 3&1&1&4&5&10&21&13&11&25&5&52&57\\
+$S_p$ & 3&9&2&13&22&24&10&25&13&5&41&37&18\\
+$-7M_p/(231\,S_p)$ & 3&7&9&10&12&15&16&19&21&22&24&27&30\\
+$\frac12 \bmod p$ & 3&7&9&10&12&15&16&19&21&22&24&27&30
+\end{tabular}
+\end{center}
+The last two rows agree.  Conversely, the Chinese remainder theorem applied to the fourth row
+returns $\frac12$.
+
+\subsection*{Outline}
+Section \ref{sec:mahler} is about Mahler measures: it defines the modular symbols, gives the
+evidence for Conjecture \ref{conj:main}, explains the primes in the denominators of $r_k$,
+treats two more of Boyd's families, and shows how the congruence follows formally from the
+$p$-adic Beilinson conjecture, which also gives a version modulo $p^2$.  Section \ref{sec:BG} is
+about the other classical source of examples of \eqref{eq:beilinson}, the elliptic dilogarithms
+of torsion points studied by Bloch and Grayson.  There the element $\xi$ is supported on the
+multiples of a rational torsion point, and we give a congruence of the same kind for points of
+order $3$, $4$, $5$, $6$ and $7$.  Section \ref{sec:genus2} reports a first experiment for two
+curves of genus $2$ from the tables of Dokchitser, de Jeu and Zagier.
+
+\section{Mahler measures}\label{sec:mahler}
+
+This section is about Conjecture \ref{conj:main} and its analogues for other families of Mahler
+measures.
+
+\subsection{Modular symbols}\label{sec:symbols}
+
+
+Let $f=\sum a_nq^n$ be the newform of $E_k$, and let $i\,\Omega^-$ generate the purely imaginary
+periods of the N\'eron differential of $E_k$, with $\Omega^->0$.  For a rational number $c$ put
+\[
+ [c]=\frac1{\Omega^-}\operatorname{Im}\Big(2\pi i\int_{i\infty}^{c}f(\tau)\,d\tau\Big).
+\]
+This is the \emph{minus modular symbol} of $E_k$ \cite{Ma,MSD,Cr}.  The integral is a period of
+$f$ along a path joining two cusps, and by the theorem of Manin and Drinfeld such a period is a
+rational multiple of $\Omega^-$; so $[c]$ is a rational number, with denominator bounded
+independently of $c$.  It depends only on $c$ modulo $1$ and satisfies $[-c]=-[c]$.  It is
+computed exactly, without any numerical integration, by Manin's continued fraction method; we used \texttt{eclib} through SageMath.  For $k=7$ and
+$p=5$ the symbols $[a/5]$ are $0,2,-2,0$, so $S_5=2\cdot2-3\cdot2=-2\equiv3$.
+
+The sum $S_p$ is an $L$-value in disguise.  By Birch's formula, for an odd character $\chi$
+modulo $p$,
+\[
+ \sum_{a=1}^{p-1}\chi(a)\sym{a}=\frac{\tau(\chi)\,L(E_k,\bar\chi,1)}{i\,\Omega^-},
+\]
+with $\tau(\chi)$ the Gauss sum.  Taking $\chi=\omega$, the Teichm\"uller character
+($\omega(a)\equiv a$), shows that $S_p$ is the algebraic part of $L(E_k,\omega^{-1},1)$ reduced
+modulo $p$.
+
+The number $e_k$ is $H_k/\Omega^-$, where
+$H_k=\frac{2\pi}{k}\,{}_2F_1(\frac12,\frac12;1;\frac{16}{k^2})$ is the period attached to the
+series \eqref{eq:series}.  Numerically $e_k=\frac12$ when $16\mid k$ and $1$ otherwise, for
+$5\le k\le70$.  For $k\le3$ the series for $H_k$ diverges, and $e_k=\frac12$ was found by
+experiment.
+
+\subsection{Evidence}\label{sec:evidence}
+
+
+We computed $r_k$ to 20 digits from \eqref{eq:boyd} for $k\le70$ (Table \ref{tab:rk}) and then
+tested \eqref{eq:law} exactly, for $56$ values of $k\le68$ and all primes $5\le p<200$ not dividing
+$Nk$.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & cases $(k,p)$ & failures\\
+\midrule
+$18$ values of $k$ used to find the law, $29\le p<200$ & 665 & 0\\
+$38$ further values of $k$, $29\le p<200$ & 1387 & 0\\
+$44$ values of $k\le48$, $5\le p\le23$ & 227 & 0\\
+\midrule
+total & 2279 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The law, including its constant, was guessed from the first line.  The other lines were computed
+afterwards with no changes, so they are genuine predictions.  A wrong value of $r_k$ would pass a given prime with probability about $1/p$.
+
+We later recomputed everything in the cleared form \eqref{eq:lawab}, for all $67$ values
+$k\le68$, $k\ne4$, and all primes $5\le p<200$ not dividing $Nk$.  This set contains the cases of
+the table and is not independent of it.  There are $2787$ pairs $(k,p)$ and no failures.  They
+break up as follows.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+ordinary primes, $a_p\not\equiv0$ & 2521\\
+supersingular primes, $a_p=0$ & 266\\
+\midrule
+$p$ divides the denominator $b_k$ (then $S_p\equiv0$, as required) & 13\\
+$p$ divides the numerator $a_k$ (then $M_p\equiv0$, as required) & 1\\
+$S_p\equiv M_p\equiv0$ and $p\nmid a_kb_k$: the congruence holds trivially & 53\\
+all other cases: $S_p\not\equiv0$, $M_p\not\equiv0$ & 2720\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the $53$ cases of simultaneous vanishing are satisfied automatically; the other $2734$ are
+genuine tests.
+
+The congruence can also be used to predict $r_k$.  The relevant fact is elementary: if $M$ is
+a product of distinct primes and $c$ is a residue modulo $M$, there is at most one rational
+number $a/b$ with $|a|,|b|\le\sqrt{M/2}$, $\gcd(b,M)=1$ and $a/b\equiv c\pmod M$, and the
+Euclidean algorithm finds it.  For each $k$ we took the primes $p<200$ with
+$S_p(k)\not\equiv0$, solved \eqref{eq:law} for $r_k$ modulo each of the first half of them,
+combined the residues, and reconstructed $a/b$; primes with $S_p(k)\equiv0$ carry no information
+about $r_k$ and are left out of this step.  In each of the $56$ rows the result is the number
+$r_k$ of Table \ref{tab:rk}, and the remaining primes then confirm it.  For the open cases
+$k=7,10,24$ this gives $\frac12,\frac18,\frac18$.  We have no a priori bound for the height of
+$r_k$, so the output of this procedure is a prediction and not a proof that $r_k$ has that
+value, even granting the conjecture; the modulus was always far larger than the square of the
+height found.
+
+\begin{table}[h]
+\small
+\begin{tabular}{rrl@{\qquad}rrl@{\qquad}rrl}
+\toprule
+$k$ & $N$ & $r_k$ & $k$ & $N$ & $r_k$ & $k$ & $N$ & $r_k$\\
+\midrule
+1 & 15 & $1$ & 25 & 3045 & $\tfrac{1}{16}$ & 48 & 429 & $\tfrac{1}{2}$ \\
+2 & 24 & $1$ & 26 & 17160 & $\tfrac{1}{128}$ & 49 & 5565 & $\tfrac{1}{24}$ \\
+3 & 21 & $2$ & 27 & 2139 & $\tfrac{1}{12}$ & 50 & 2760 & $\tfrac{1}{16}$ \\
+5 & 15 & $6$ & 28 & 336 & $\tfrac{1}{2}$ & 51 & 131835 & $\tfrac{1}{704}$ \\
+6 & 120 & $\tfrac{1}{2}$ & 29 & 4785 & $\tfrac{1}{24}$ & 52 & 4368 & $\tfrac{1}{24}$ \\
+7 & 231 & $\tfrac{1}{2}$ & 30 & 26520 & $\tfrac{1}{240}$ & 53 & 21147 & $\tfrac{1}{80}$ \\
+8 & 24 & $4$ & 31 & 3255 & $\tfrac{1}{16}$ & 54 & 3480 & $\tfrac{1}{24}$ \\
+9 & 195 & $\tfrac{1}{2}$ & 32 & 42 & $3$ & 55 & 165495 & $\tfrac{1}{720}$ \\
+10 & 840 & $\tfrac{1}{8}$ & 33 & 35409 & $\tfrac{1}{204}$ & 56 & 10920 & $\tfrac{1}{64}$ \\
+11 & 1155 & $\tfrac{1}{8}$ & 34 & 38760 & $\tfrac{1}{256}$ & 57 & 184281 & $\tfrac{1}{884}$ \\
+12 & 48 & $2$ & 35 & 42315 & $\tfrac{1}{224}$ & 58 & 21576 & $\tfrac{1}{120}$ \\
+13 & 663 & $\tfrac{1}{4}$ & 36 & 240 & $\tfrac{1}{2}$ & 59 & 68145 & $\tfrac{1}{288}$ \\
+14 & 840 & $\tfrac{1}{8}$ & 37 & 50061 & $\tfrac{1}{208}$ & 60 & 1680 & $\tfrac{1}{12}$ \\
+15 & 3135 & $\tfrac{1}{24}$ & 38 & 54264 & $\tfrac{1}{288}$ & 61 & 226005 & $\tfrac{1}{896}$ \\
+16 & 15 & $11$ & 39 & 58695 & $\tfrac{1}{336}$ & 62 & 237336 & $\tfrac{1}{1184}$ \\
+17 & 4641 & $\tfrac{1}{24}$ & 40 & 1320 & $\tfrac{1}{8}$ & 63 & 83013 & $\tfrac{1}{396}$ \\
+18 & 1848 & $\tfrac{1}{16}$ & 41 & 22755 & $\tfrac{1}{112}$ & 64 & 510 & $\tfrac{1}{4}$ \\
+19 & 6555 & $\tfrac{1}{40}$ & 42 & 73416 & $\tfrac{1}{544}$ & 65 & 273585 & $\tfrac{1}{1056}$ \\
+20 & 240 & $\tfrac{1}{2}$ & 43 & 78819 & $\tfrac{1}{312}$ & 66 & 286440 & $\tfrac{1}{1984}$ \\
+21 & 1785 & $\tfrac{1}{12}$ & 44 & 2640 & $\tfrac{1}{16}$ & 67 & 99897 & $\tfrac{1}{336}$ \\
+22 & 3432 & $\tfrac{1}{24}$ & 45 & 4305 & $\tfrac{1}{24}$ & 68 & 816 & $\tfrac{1}{4}$ \\
+23 & 1311 & $\tfrac{1}{6}$ & 46 & 19320 & $\tfrac{1}{128}$ & 69 & 327405 & $\tfrac{1}{1808}$ \\
+24 & 840 & $\tfrac{1}{8}$ & 47 & 103071 & $\tfrac{1}{416}$ & 70 & 341880 & $\tfrac{1}{1920}$ \\
+\bottomrule
+\end{tabular}
+\caption{$r_k=m(k+x+1/x+y+1/y)/L'(E_k,0)$, recognised from 20-digit values, and the conductor $N$ of $E_k$.}\label{tab:rk}
+\end{table}
+
+\subsection{The denominators of $r_k$}
+
+
+Let $p\ge5$ be a prime not dividing $Nk$.  If $p$ divides the denominator $b_k$, then
+\eqref{eq:lawab} forces $S_p(k)\equiv0$: the twisted $L$-value $L(E_k,\omega^{-1},1)$ vanishes
+modulo $p$.  If $p$ divides the numerator $a_k$, it forces $M_p(k)\equiv0$.  These are necessary
+conditions only.  The converse can fail: if $S_p(k)\equiv0$ then either $p$ divides $b_k$ or
+$M_p(k)\equiv0$ as well, and in the second case the congruence modulo $p$ says nothing about
+$r_k$.  For the primes that do divide $a_k$ or $b_k$ this is what happens:
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+$k$ & $r_k$ & observed\\
+\midrule
+16 & $11$ & $M_{11}\equiv0$\\
+33 & $1/204=1/(12\cdot17)$ & $S_{17}\equiv0$\\
+37 & $1/208=1/(16\cdot13)$ & $S_{13}\equiv0$\\
+41 & $1/112=1/(16\cdot7)$ & $S_{7}\equiv0$\\
+42 & $1/544=1/(32\cdot17)$ & $S_{17}\equiv0$\\
+57 & $1/884=1/(4\cdot13\cdot17)$ & $S_{13}\equiv S_{17}\equiv0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These primes divide neither $N$ nor $k(k^2-16)$ nor the modular degree of $E_k$, and we know no
+formula for them in terms of local data.  The law says where they come from.  The situation is
+reminiscent of Kummer's criterion: $p$ divides the class number of $\Q(\zeta_p)$ if and only if
+it divides the numerator of one of the Bernoulli numbers $B_2,B_4,\dots,B_{p-3}$, which are
+values of Dirichlet $L$-functions of powers of $\omega$.  Here $p$ divides the denominator of $r_k$ only when it divides the value
+$L(E_k,\omega^{-1},1)$, and it divides the numerator only when it divides the truncated Mahler
+measure $M_p(k)$.
+
+The vanishing of $S_p$ is not rare, but it usually does not signal a denominator.  In the
+$2787$ cases of Section \ref{sec:evidence}, $S_p(k)\equiv0$ occurs $66$ times.  In $13$ of these
+$p$ divides $b_k$.  In the other $53$ the sum $M_p(k)$ vanishes as well, as the congruence
+requires, and $p$ divides neither $a_k$ nor $b_k$.  So the two finite sums vanish together far
+more often than either prime divisibility occurs, and at such a prime the congruence modulo $p$
+carries no information about $r_k$.  The congruence modulo $p^2$ of Section \ref{sec:p2} does.
+We examined the nine such cases with $k\le40$, $p<24$ and $a_p\not\equiv0$.  In eight of them the
+two sums $M'$ and $S'$ of Section \ref{sec:p2} are each divisible by $p$ exactly once, and the
+congruence modulo $p^2$ holds, which is then a genuine test of $r_k$ modulo $p$.  In the ninth
+($k=38$, $p=5$) both vanish modulo $p^2$.  This suggests that the exact statement is
+$v_p(r_k)=v_p(\text{regulator side})-v_p(L\text{-side})$ for the $p$-adic quantities whose
+reductions are $M_p$ and $S_p$, but we have tested this only in these cases.
+
+\subsection{Other families}\label{sec:families}
+
+
+Nothing above is special to Boyd's family.  Let $P$ be a Laurent polynomial with integer
+coefficients whose Newton polygon has the origin as its only interior lattice point and whose
+edge polynomials are products of cyclotomic polynomials (so that $k-P$ is tempered and
+$\{x,y\}$ has trivial tame symbols), and suppose $k-P=0$ defines an elliptic curve $E_k$.  Let
+$c_n$ be the constant term of $P^n$, and put
+\[
+ G(k)=\sum_{n\ge0}c_nk^{-n},\qquad e_k=\frac{2\pi\,G(k)/|k|}{\Omega^-},\qquad
+ M_p(k)=\frac{k^{p-1}-1}{p}-\sum_{n=1}^{p-1}\frac{c_n}{n}k^{-n}\in\F_p .
+\]
+The number $e_k$ is a ratio of two periods of $E_k$, hence rational; in the examples it is $1$,
+$\frac12$ or $\frac13$.
+\begin{conjecture}\label{conj:families}
+If $m(k-P)=r_k\,L'(E_k,0)$ with $r_k$ rational, then for all primes $p\nmid 6Nk$ not dividing the
+denominator of $e_k$
+\[
+ N\,r_k\,S_p(k)+e_k\,|k|\,M_p(k)\equiv0\pmod p .
+\]
+\end{conjecture}
+For $P=-(x+1/x+y+1/y)$ the constant terms are
+\begin{equation}\label{eq:cboyd}
+ c_{2n}=\binom{2n}{n}^{2},\qquad c_{2n+1}=0,
+\end{equation}
+the terms with $(p-1)/2<n<p$ vanish modulo $p$, and this is Conjecture \ref{conj:main}.  We tested
+two more of Boyd's families, with nothing refitted.  For the Hesse family $x^3+y^3+1-kxy$, where
+$P=(x^3+y^3+1)/xy$,
+\begin{equation}\label{eq:chesse}
+ c_{3n}=\frac{(3n)!}{n!^3}=\binom{3n}{n}\binom{2n}{n},\qquad c_n=0\ \text{ if } 3\nmid n,
+\end{equation}
+and for $(1+x)(1+y)(x+y)-kxy$, where $P=(1+x)(1+y)(x+y)/xy$, the $c_n$ are the Franel numbers
+\begin{equation}\label{eq:cfranel}
+ c_n=\sum_{j=0}^{n}\binom{n}{j}^{3}=2,\ 10,\ 56,\ 346,\dots
+\end{equation}
+The results:
+\begin{center}
+\begin{tabular}{llrrl}
+\toprule
+family & values of $k$ & cases & failures & $e_k\ne1$\\
+\midrule
+$x^3+y^3+1-kxy$ & $-12,\dots,-4$ and $4,\dots,15$ & 430 & 0 & $e_{-6}=e_{12}=\frac13$\\
+$(1+x)(1+y)(x+y)-kxy$ & $-16,\dots,-9$ and $9,\dots,18$ & 375 & 0 & $e_{\pm16}=\frac12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example $r_5=7$ ($N=14$) and $r_{-8}=1$ ($N=77$) in the first family, and $r_{16}=3$ ($N=34$)
+in the second.
+
+\subsection{The finite sum as a Frobenius difference}\label{sec:frob}
+
+The sum $M_p(k)$ has a description that does not mention series or truncation.  Let $P$ be as in
+Section \ref{sec:families}, write $P^{(p)}(x,y)=P(x^p,y^p)$ and $\Omega(u)=\sum_{n\ge0}c_nu^n$, and
+let
+\[
+ \Lambda_p(u)=\frac{(1-uP)^p-(1-u^pP^{(p)})}{p},
+\]
+a Laurent polynomial in $x,y$ with integer coefficients, of degree $p$ in $u$.  We call it the
+Frobenius difference of $1-uP$.  Write $\operatorname{CT}$ for the constant term in $x,y$.
+
+\begin{proposition}\label{prop:fd}
+For every prime $p$,
+\[
+ \operatorname{CT}\Lambda_p(u)\equiv N_p(u):=-\sum_{n=1}^{p-1}\frac{c_n}{n}u^n-\frac{c_p-c_1}{p}\,u^p\pmod p .
+\]
+In particular, if $c_p\equiv c_1\pmod{p^2}$ then
+$M_p(k)\equiv\frac{k^{p-1}-1}{p}+\operatorname{CT}\Lambda_p(1/k)$.
+\end{proposition}
+\begin{proof}
+Expand $(1-uP)^p$ by the binomial theorem, take constant terms, and use
+$\frac1p\binom pn\equiv(-1)^{n-1}/n\pmod p$ for $0<n<p$ and
+$\operatorname{CT}P^{(p)}=c_1$.
+\end{proof}
+
+The congruence $c_p\equiv c_1\pmod{p^2}$ holds for the four families of this paper and all
+$p<24$ (it is a known supercongruence for the Franel and Ap\'ery numbers).  For
+$P=-(x+1/x+y+1/y)$ the proposition says that $k\,M_p(k)$ is the coefficient of $(xy)^p$ in
+$(F^p-F(x^p,y^p))/p$, where $F=kxy+x^2y+xy^2+x+y$.
+
+The next statement explains why truncation at $p$ is the right operation, and what replaces it
+when there is no Laurent polynomial (Section \ref{sec:seven}).  Put $\gamma_n=-c_n/n$ if
+$p\nmid n$ and $\gamma_{pm}=-(c_{pm}-c_m)/(pm)$; these are the coefficients of
+$G(u)-\frac1pG(u^p)$, where $G(u)=-\sum_{n\ge1}c_nu^n/n$ is the series for the Mahler measure
+without its logarithm.
+
+\begin{proposition}\label{prop:dwork}
+Let $p$ be an odd prime, and suppose that for every lattice point $v$ on the boundary of the
+Newton polygon of $P$ the coefficient of $x^{pv}$ in $P^p$ is congruent modulo $p^2$ to the
+coefficient of $x^v$ in $P$.  Then the $\gamma_n$ are $p$-integral and
+\[
+ \sum_{n\ge1}\gamma_nu^n\equiv N_p(u)\,\Omega(u^p)\pmod p .
+\]
+\end{proposition}
+\begin{proof}
+We have $\sum_{n\ge1}c_nu^n/n=-\operatorname{CT}\log(1-uP)$, and
+$\operatorname{CT}\big((P^{(p)})^m\big)=c_m$.  Hence
+\[
+ \sum_{n\ge1}\gamma_nu^n=\operatorname{CT}\Big[\log(1-uP)-\frac1p\log\big(1-u^pP^{(p)}\big)\Big]
+ =\frac1p\operatorname{CT}\log\Big(1+\frac{p\,\Lambda_p(u)}{1-u^pP^{(p)}}\Big).
+\]
+Since $p^{j-1}/j$ is $p$-integral and divisible by $p$ for $j\ge2$, the right side is
+$p$-integral and congruent modulo $p$ to
+$\operatorname{CT}\big[\Lambda_p(u)\sum_{m\ge0}u^{pm}(P^{(p)})^m\big]$.  The exponents of
+$(P^{(p)})^m$ are divisible by $p$, and those of $\Lambda_p$ lie in $p$ times the Newton polygon.
+So only the monomials $x^{pv}$ of $\Lambda_p$ matter, with $v$ a lattice point of the polygon:
+$v=0$ or $v$ on the boundary.  For $v$ on the boundary only the term $(-uP)^p$ of $(1-uP)^p$
+reaches $x^{pv}$, and the coefficient of $x^{pv}$ in $\Lambda_p$ is $-u^p$ times a number which
+vanishes modulo $p$ by hypothesis.  What remains is
+$\operatorname{CT}\Lambda_p(u)\cdot\sum_mc_mu^{pm}$, and Proposition \ref{prop:fd} applies.
+\end{proof}
+
+The hypothesis holds for the four families and all $p<24$; we also checked the conclusion
+directly to order $u^{6p}$.  The proposition says that the Frobenius-corrected series
+$G(u)-\frac1pG(u^p)$, divided by $\Omega(u^p)$, is modulo $p$ a polynomial of degree at most
+$p$, namely the constant term of the Frobenius difference.  So $M_p(k)$ is the value at $u=1/k$
+of a Frobenius-corrected regulator series divided by a Frobenius-twisted period, and Mahler
+measures and binomial coefficients are incidental.
+
+\subsection{Where the congruence comes from}
+
+
+{\sloppy Three statements should be kept apart.
+\begin{itemize}
+\item[(R)] The real Beilinson conjecture: the real regulator of $\{x,y\}\in K_2(E_k)$ is
+$r_k\,L'(E_k,0)$ with $r_k\in\Q$.  This is Boyd's conjecture \eqref{eq:boyd}.
+\item[(P)] The $p$-adic Beilinson conjecture, in the form studied numerically by Asakura and
+Chida \cite{AC}: the $p$-adic (syntomic) regulator of the same element is a rational multiple
+$r_k^{(p)}$ of the $p$-adic $L$-value $L_p(E_k,\omega^{-1},0)$.
+\item[(C)] The comparison: $r_k^{(p)}=r_k$, once the periods on the two sides are normalised
+compatibly.
+\end{itemize}
+Conjecture \ref{conj:main} has the shape of what (P) and (C) together say modulo $p$, at primes
+with $a_p=a_p(E_k)\not\equiv0\pmod p$; we have not derived the constant, as explained below.  It
+does not follow from (R), and it does not imply (R): the conjecture as we state it assumes only
+that $r_k$ is rational, and so asserts more than the existing conjectures do.  The passage from
+(P) and (C) to the congruence uses two facts.
+
+The first is about the regulator.  Asakura \cite{As} expressed the $p$-adic regulator for this
+family by a $p$-adic hypergeometric function and showed that modulo $p$ it is a ratio of
+truncated sums.  At the point $16/k^2$ the numerator is $-2M_p(k)$ and the denominator is
+$\sum_{n\le(p-1)/2}\binom{2n}{n}^2k^{-2n}\equiv a_p$.
+
+The second is about the $L$-value.  $L_p(E_k,\omega^{-1},0)$ is the integral of $x^{-1}$ against
+the Mazur--Swinnerton-Dyer measure \cite{MSD}, whose values are modular symbols; modulo $p$ it is
+$a_p^{-1}\sum_aa^{-1}[a/p]$.  The sum with $a^{-1}$ is turned into $S_p$ by the functional
+equation:
+
+\begin{lemma}\label{lem:fe}
+Let $E$ be an elliptic curve over $\Q$ of conductor $N$ and root number $w$, and let $p\nmid N$ be
+a prime.  For $1\le a<p$ let $a'$ be the inverse of $-Na$ modulo $p$.  Then $[a/p]=w\,[a'/p]$, and
+therefore
+\[
+ \sum_{a=1}^{p-1}a^{-1}\sym{a}\equiv-w\,N\sum_{a=1}^{p-1}a\,\sym{a}\pmod p .
+\]
+\end{lemma}
+\begin{proof}
+The newform satisfies $f(-1/N\tau)\,d(-1/N\tau)=-w\,f(\tau)\,d\tau$, so
+$\int_{i\infty}^{a/p}f\,d\tau=-w\int_{0}^{-p/Na}f\,d\tau$.  Write $Naa'+1=pm$.  The matrix
+$\gamma=\big(\begin{smallmatrix}m&a'\\ Na&p\end{smallmatrix}\big)$ lies in $\Gamma_0(N)$, sends
+$0$ to $a'/p$ and $-p/Na$ to $i\infty$.  Hence
+$\int_{0}^{-p/Na}f\,d\tau=\int_{a'/p}^{i\infty}f\,d\tau$, and
+$\int_{i\infty}^{a/p}f\,d\tau=w\int_{i\infty}^{a'/p}f\,d\tau$.  For the second statement
+substitute $a\equiv-(Na')^{-1}$.
+\end{proof}
+
+We checked the first statement of the lemma numerically for ten curves and all $p<60$.
+
+Putting the two facts into (P) and (C), the factors $a_p$ cancel and \eqref{eq:law} remains.
+What is not derived here is the constant: we have not traced the normalisations of the regulator
+and of the periods through \cite{As,AC,MSD}, so the value of $e_k$, and the sign, rest on the
+numerical evidence and not on this argument.  For $k=2$ statement (P) is a theorem of Asakura
+\cite{As}, using \cite{Br1} and \cite{RZ1}.\par}
+
+\subsection{Supersingular primes}\label{sec:ss}
+
+The derivation above divides by $a_p$, so it says nothing when $a_p\equiv0\pmod p$.  For $p\ge5$
+this means $a_p=0$: the prime is supersingular.  The congruence \eqref{eq:lawab} itself does not
+involve $a_p$, and it holds at supersingular primes exactly as at ordinary ones: in all $266$
+supersingular cases among the $2787$ of Section \ref{sec:evidence}.  We have no explanation.  At
+a supersingular prime there is no unit root, the $p$-adic $L$-function of Mazur and
+Swinnerton-Dyer is not bounded, and statement (P) has to be replaced by something else; the
+congruence suggests that whatever replaces it has the same reduction modulo $p$.  One piece of
+evidence that the natural statement is integral and does not involve the unit root: $k\,M_p(k)$
+is exactly the coefficient of $(xy)^p$ in
+\[
+ \frac{F(x,y)^p-F(x^p,y^p)}{p},\qquad F=xy\,P_k=kxy+x^2y+xy^2+x+y ,
+\]
+an expression in which ordinary and supersingular primes are not distinguished.  We regard the
+supersingular case as an observation that goes beyond what the $p$-adic Beilinson conjecture, as
+currently formulated, predicts.
+
+\subsection{Modulo $p^2$}\label{sec:p2}
+
+
+For primes with $a_p=a_p(E_k)\not\equiv0\pmod p$ the law has a sharper form.  Let
+$\alpha\equiv a_p-p/a_p\pmod{p^2}$, $b_n=\binom{2n}{n}^2k^{-2n}$ and $q=(k^{p-1}-1)/p$, and define
+in $\Z/p^2$
+\begin{align*}
+ M'&=q-\frac{p\,q^2}{2}-\sum_{n=1}^{p^2-1}\frac{b_n}{2n}+\frac1p\sum_{m=1}^{p-1}\frac{b_m}{2m},
+ \qquad H'=\sum_{n=0}^{p^2-1}b_n,\\
+ S'&=\sum_{\substack{1\le a<p^2\\ p\nmid a}}a^{-1}\Big(\alpha^{-2}\Big[\frac a{p^2}\Big]-\alpha^{-3}\Big[\frac ap\Big]\Big).
+\end{align*}
+\begin{conjecture}\label{conj:p2}
+With $w=\pm1$ the root number of $E_k$,
+\[
+ w\,e_k\,k\,\Big(1-\frac p\alpha\Big)M'\equiv r_k\,H'\,S'\pmod{p^2}.
+\]
+\end{conjecture}
+Modulo $p$ this is \eqref{eq:law}.  It was written down from the explanation in the previous
+section, not fitted, and it holds in all $229$ cases tested ($46$ values of $k\le48$, $p<30$).
+
+\section{Elliptic dilogarithms and the tables of Bloch and Grayson}\label{sec:BG}
+
+
+The first numerical tests of \eqref{eq:beilinson} were made by Bloch and Grayson \cite{BG}, ten years
+before Boyd, and without Mahler measures.  Let $E$ be an elliptic curve over $\Q$ whose real
+points form one component, write $E(\mathbb C)=\mathbb C^\times/q^{\Z}$ with $q$ real, and let $P$
+be a rational torsion point of order $d$, corresponding to a root of unity $\zeta$.  The
+\emph{elliptic dilogarithm} is
+\[
+ D_q(z)=\sum_{n\in\Z}D(zq^n),\qquad D(z)=\operatorname{Im}\operatorname{Li}_2(z)+\arg(1-z)\log|z| ,
+\]
+where $D$ is the Bloch--Wigner dilogarithm.  Bloch had shown that the numbers $\pi D_q(\zeta^j)$
+are regulators of elements of $K_2$ of $E$ supported on the multiples of $P$.  Grayson's tables
+list $41$ curves of conductor at most $180$ with $d$ between $3$ and $12$, and for each one the
+integer relations found by computer between $N\,L(E,2)$ and the numbers $d\,\pi D_q(\zeta^j)$,
+$1\le j<d/2$.  For example, for the curve $11A$ with $d=5$ the table gives
+\[
+ N\,L(E,2)=-10\,\pi D_q(\zeta^2),\qquad 2\,D_q(\zeta)+3\,D_q(\zeta^2)=0 .
+\]
+The discovery of the paper is that the number of relations depends on the bad reduction: each
+prime at which $P$ meets a non-identity component of a fibre of type $I_m$ imposes a condition,
+and when there are too many conditions there is no relation with $L(E,2)$ at all.  This led to
+the corrected form of the conjectures of Bloch and Beilinson.  We recomputed the tables: all
+$36$ rows that contain a relation hold to $12$ digits, each for exactly one curve of the given
+conductor in Cremona's tables.
+
+In the rest of this section we take the torsion orders one at a time.  For each order $d$ from $3$
+to $7$ there is a one-parameter family containing every pair $(E,P)$ with $P$ of order $d$, a
+combination $m^*$ of the numbers $D_q(\zeta^j)$ which is a rational multiple $r$ of $L'(E,0)$ at
+integral values of the parameter, and a congruence for $r$ of the same shape as
+Conjecture \ref{conj:main}.
+
+\subsection{Points of order $4$}
+
+For points of order $4$ numbers of this kind are covered by our congruences, because every pair
+$(E,P)$ with $P$ of order $4$ occurs in Boyd's family once $k^2$ is allowed to be any rational
+number.  For
+$t\in\Q$, $t\ne0,16$, let
+\[
+ C_t:\ y^2=x^3+t(t-8)x^2+16t^2x,\qquad P=(4t,4t^2).
+\]
+Then $P$ has order $4$, and every elliptic curve over $\Q$ with a rational point $Q$ of order
+$4$ is some $C_t$ with $Q=\pm P$; the parameter $t$ is a coordinate on the modular curve $X_1(4)$.
+(A curve with several such points appears several times: $C_{18}$ and $C_{-2}$ are the same
+curve of conductor $24$.)  When
+$t=k^2$ the curve $C_t$ is $E_k$.  In general $C_t$ is the twist by $t$ of the curve
+$\sqrt t+x+1/x+y+1/y=0$, and Deninger's method \cite{RV,LR} gives
+\begin{equation}\label{eq:DE}
+ m\big(\sqrt t+x+1/x+y+1/y\big)=\frac4\pi\,|D_{C_t}(P)| .
+\end{equation}
+So the ratio considered by Bloch and Grayson is a Boyd number:
+\[
+ \frac{|D_{C_t}(P)|}{\pi\,L'(C_t,0)}=\frac{r_t}{4},\qquad r_t=\frac{m(\sqrt t+x+1/x+y+1/y)}{L'(C_t,0)} .
+\]
+We checked \eqref{eq:DE} to 12 digits for the $63$ integers $t$ with $-24\le t\le40$, and in each
+case $r_t$ is a rational number of small height (Table \ref{tab:BG}).  For $t=1/2$ and
+$t=1/4$ the identity \eqref{eq:DE} still holds but $r_t$ is not recognisably rational: this is
+the integrality condition of Bloch and Grayson, which here seems to be the condition that $t$ be
+an integer.
+
+Grayson's tables contain three entries with $d=4$, and they fit this picture.  The curve $15A$
+is $C_1$, and its table entry $N\,L(E,2)=16\,\pi D_q(\zeta)$ is the statement $r_1=1$, that is,
+Boyd's formula $m(1+x+1/x+y+1/y)=L'(E,0)$ for conductor $15$.  The curve $17C$ is $C_{256/17}$;
+the table records no relation for it and one condition at the prime $17$, where $t$ is not
+integral.  The third entry, $15F$, also has no relation; the only other curve of conductor $15$
+with one real component and a point of order $4$ is $C_{256/25}$.  The remaining entries of the
+tables have $d=3$ or $d\ge5$.
+
+The congruence extends to this family.  For a prime $p\ge5$ not dividing $Nt$ let
+\[
+ M_p(t)=\frac{t^{p-1}-1}{2p}-\sum_{n=1}^{(p-1)/2}\binom{2n}{n}^{2}\frac{t^{-n}}{2n}\in\F_p ,
+\]
+which is \eqref{eq:M} with $k^2$ replaced by $t$, and let $S_p(t)=\sum_aa\,[a/p]$ be the sum of
+minus modular symbols of $C_t$.
+\begin{conjecture}\label{conj:BG}
+Let $t\ne0,16$ be an integer, and let $N$ be the conductor of $C_t$.  If $r_t$ is rational, then
+for every prime $p\ge5$ not dividing $Nt$,
+\[
+ N\,r_t\,S_p(t)+\varepsilon_t\,M_p(t)\equiv0\pmod p,\qquad \varepsilon_t=\frac{\delta\,|t|}{u_t},
+\]
+where $u_t$ is the positive integer with $\Delta(C_t)=u_t^{12}\,\Delta_{\min}$, the ratio of the
+discriminant of the equation above to the minimal discriminant, and $\delta=1$ if $0<t<16$,
+$\delta=2$ otherwise.
+\end{conjecture}
+For $t=k^2$ this is Conjecture \ref{conj:main}, and it gives a formula for the constant there:
+$e_k=\delta k/u_{k^2}$.  The number $\delta$ is the number of connected components of
+$C_t(\mathbb R)$.
+
+We tested Conjecture \ref{conj:BG} for the $63$ integers $t$ above and all primes $5\le p<100$:
+it holds in all $1369$ cases.  The formula for $\varepsilon_t$ was found from $18$ of these
+values of $t$ and then held for the other $45$.  In every row the Chinese remainder theorem,
+applied to half of the primes, returns the value of $r_t$ in the table.  The table includes
+negative $t$, where the Mahler measure is that of a polynomial with the imaginary coefficient
+$\sqrt t$, and non-square positive $t$; in both cases the minus symbol is still the right one.
+
+\begin{table}[h]
+\small
+\begin{tabular}{rrl@{\qquad}rrl@{\qquad}rrl}
+\toprule
+$t$ & $N$ & $r_t$ & $t$ & $N$ & $r_t$ & $t$ & $N$ & $r_t$\\
+\midrule
+$-24$ & 1440 & $\frac{1}{24}$ & $-3$ & 171 & $\frac{1}{4}$ & $20$ & 200 & $\frac{1}{4}$\\
+$-23$ & 20631 & $\frac{1}{224}$ & $-2$ & 24 & $\frac{3}{2}$ & $21$ & 2205 & $\frac{1}{32}$\\
+$-22$ & 18392 & $\frac{1}{272}$ & $-1$ & 17 & $2$ & $22$ & 2904 & $\frac{1}{48}$\\
+$-21$ & 16317 & $\frac{1}{160}$ & $1$ & 15 & $1$ & $23$ & 3703 & $\frac{1}{40}$\\
+$-20$ & 600 & $\frac{1}{8}$ & $2$ & 56 & $\frac{1}{4}$ & $24$ & 288 & $\frac{1}{4}$\\
+$-19$ & 12635 & $\frac{1}{144}$ & $3$ & 117 & $\frac{1}{4}$ & $25$ & 15 & $6$\\
+$-18$ & 408 & $\frac{1}{8}$ & $4$ & 24 & $1$ & $26$ & 6760 & $\frac{1}{112}$\\
+$-17$ & 9537 & $\frac{1}{96}$ & $5$ & 275 & $\frac{1}{8}$ & $27$ & 99 & $\frac{3}{4}$\\
+$-16$ & 32 & $2$ & $6$ & 360 & $\frac{1}{16}$ & $28$ & 1176 & $\frac{1}{16}$\\
+$-15$ & 6975 & $\frac{1}{96}$ & $7$ & 147 & $\frac{1}{4}$ & $29$ & 10933 & $\frac{1}{120}$\\
+$-14$ & 5880 & $\frac{1}{96}$ & $8$ & 32 & $1$ & $30$ & 12600 & $\frac{1}{192}$\\
+$-13$ & 4901 & $\frac{1}{72}$ & $9$ & 21 & $2$ & $31$ & 14415 & $\frac{1}{144}$\\
+$-12$ & 504 & $\frac{1}{8}$ & $10$ & 600 & $\frac{1}{16}$ & $32$ & 64 & $1$\\
+$-11$ & 363 & $\frac{1}{4}$ & $11$ & 605 & $\frac{1}{12}$ & $33$ & 18513 & $\frac{1}{192}$\\
+$-10$ & 2600 & $\frac{1}{48}$ & $12$ & 72 & $\frac{1}{2}$ & $34$ & 6936 & $\frac{1}{96}$\\
+$-9$ & 15 & $5$ & $13$ & 507 & $\frac{1}{8}$ & $35$ & 23275 & $\frac{1}{240}$\\
+$-8$ & 96 & $\frac{1}{2}$ & $14$ & 392 & $\frac{1}{8}$ & $36$ & 120 & $\frac{1}{2}$\\
+$-7$ & 1127 & $\frac{1}{16}$ & $15$ & 225 & $\frac{1}{4}$ & $37$ & 28749 & $\frac{1}{288}$\\
+$-6$ & 792 & $\frac{1}{16}$ & $17$ & 289 & $\frac{1}{4}$ & $38$ & 31768 & $\frac{1}{368}$\\
+$-5$ & 525 & $\frac{1}{8}$ & $18$ & 24 & $\frac{5}{2}$ & $39$ & 34983 & $\frac{1}{320}$\\
+$-4$ & 40 & $1$ & $19$ & 1083 & $\frac{1}{12}$ & $40$ & 2400 & $\frac{1}{32}$\\
+\bottomrule
+\end{tabular}
+\caption{$r_t=m(\sqrt t+x+1/x+y+1/y)/L'(C_t,0)$ and the conductor $N$ of $C_t$.  For the point $P$
+of order $4$, $|D_{C_t}(P)|/(\pi L'(C_t,0))=r_t/4$.}\label{tab:BG}
+\end{table}
+
+\subsection{Points of order $5$}
+Eleven of Grayson's entries have $d=5$, and all of them lie in one of Boyd's families
+\cite[Table 4]{Bo}:
+\[
+ P_k(x,y)=(x+y+1)(x+1)(y+1)+kxy ,
+\]
+the universal family for $\Gamma_1(5)$.  The curve $E_k:P_k=0$ has a rational point of order $5$.
+With $\zeta=e^{2\pi i/5}$ put
+\[
+ m^*_k=\frac5\pi\big(D_q(\zeta)-2D_q(\zeta^2)\big)\ \ (k>0),\qquad
+ m^*_k=\frac5{2\pi}\big(2D_q(\zeta)+D_q(\zeta^2)\big)\ \ (k<0).
+\]
+Numerically $m(P_k)=m^*_k$ for $k\ge1$ and for $k\le-12$, and then $r_k=m^*_k/L'(E_k,0)$ is the
+reciprocal of the integer $s$ in Boyd's table.  For $-11\le k\le-1$ the polynomial $P_k$ vanishes
+on the torus, $m(P_k)\ne m^*_k$, and Boyd found no formula for $m(P_k)$.  But the dilogarithm
+value $m^*_k$ is still a rational multiple of $L'(E_k,0)$, and these are exactly the relations
+in Grayson's table:
+\begin{center}
+\begin{tabular}{l|ccccccccccc}
+entry & 11A & 11B & 50A & 50B & 57F & 58B & 110C & 118B & 123A & 155D & 175A\\\hline
+$k$ & $\pm1$ & $-11$ & $2$ & $-8$ & $-9$ & $-4$ & $-10$ & $4$ & $3$ & $-5$ & $7$\\
+$r_k$ & $7,\,2$ & $\frac{25}2$ & $1$ & $1$ & $\frac32$ & $\frac12$ & $\frac12$ & $\frac12$ & $1$ & $\frac12$ & $1$
+\end{tabular}
+\end{center}
+A table row $(B;b_1,b_2)$ is $(1;-4/r_k,\,8/r_k)$ for $k>0$ and $(1;-4/r_k,\,-2/r_k)$ for $k<0$,
+after clearing denominators.  So Boyd's numbers and Grayson's are the same numbers, and
+Grayson's table fills the gap $-11\le k\le-1$ in Boyd's.
+
+The congruence does not see the gap.  Let $c_n$ be the constant term of
+$\big((x+y+1)(x+1)(y+1)/xy\big)^n$.  These are the Ap\'ery numbers for $\zeta(2)$:
+\begin{equation}\label{eq:capery}
+ c_n=\sum_{j=0}^{n}\binom{n}{j}^{2}\binom{n+j}{j}=3,\ 19,\ 147,\ 1251,\dots
+\end{equation}
+Let
+\[
+ M_p(k)=\frac{k^{p-1}-1}{p}-\sum_{n=1}^{p-1}\frac{c_n}{n}\Big(\frac{-1}{k}\Big)^{n}\in\F_p .
+\]
+\begin{conjecture}\label{conj:five}
+For every nonzero integer $k$ and every prime $p\ge5$ not dividing $Nk$,
+\[
+ N\,r_k\,S_p(k)+\varepsilon_k\,M_p(k)\equiv0\pmod p,
+\]
+where $r_k=m^*_k/L'(E_k,0)$, and $\varepsilon_k=|k|/2$ if $-11\le k\le-1$, $\varepsilon_k=|k|$ otherwise.
+\end{conjecture}
+We tested this for $-30\le k\le30$ and $p<100$: it holds in all $1297$ cases, and in all $60$
+rows the Chinese remainder theorem recovers $r_k$ (Table \ref{tab:five}).  The constant
+$\varepsilon_k$ was found from $24$ values of $k$ and then held for the other $36$.  In the gap
+the sum $M_p(k)$ is the same truncated series as elsewhere, although the series for the Mahler
+measure no longer converges to $m(P_k)$: the finite sum computes the dilogarithm value, not the
+Mahler measure.
+
+\begin{table}[h]
+\small
+\begin{tabular}{rrl@{\qquad}rrl@{\qquad}rrl}
+\toprule
+$k$ & $N$ & $r_k$ & $k$ & $N$ & $r_k$ & $k$ & $N$ & $r_k$\\
+\midrule
+$-30$ & 17070 & $\frac{1}{216}$ & $-10$ & 110 & $\frac{1}{2}$ & $11$ & 2651 & $\frac{1}{15}$\\
+$-29$ & 15109 & $\frac{1}{64}$ & $-9$ & 57 & $\frac{3}{2}$ & $12$ & 1650 & $\frac{1}{25}$\\
+$-28$ & 6650 & $\frac{1}{60}$ & $-8$ & 50 & $1$ & $13$ & 4043 & $\frac{1}{16}$\\
+$-27$ & 1293 & $\frac{1}{6}$ & $-7$ & 203 & $\frac{1}{2}$ & $14$ & 4886 & $\frac{1}{52}$\\
+$-26$ & 10114 & $\frac{1}{94}$ & $-6$ & 186 & $\frac{1}{6}$ & $15$ & 5835 & $\frac{1}{36}$\\
+$-25$ & 1745 & $\frac{1}{8}$ & $-5$ & 155 & $\frac{1}{2}$ & $16$ & 862 & $\frac{1}{8}$\\
+$-24$ & 1866 & $\frac{1}{26}$ & $-4$ & 58 & $\frac{1}{2}$ & $17$ & 8075 & $\frac{1}{35}$\\
+$-23$ & 6325 & $\frac{1}{30}$ & $-3$ & 75 & $\frac{1}{2}$ & $18$ & 3126 & $\frac{1}{36}$\\
+$-22$ & 5302 & $\frac{1}{40}$ & $-2$ & 38 & $\frac{1}{2}$ & $19$ & 10811 & $\frac{1}{56}$\\
+$-21$ & 4389 & $\frac{1}{30}$ & $-1$ & 11 & $2$ & $20$ & 6190 & $\frac{1}{58}$\\
+$-20$ & 1790 & $\frac{1}{18}$ & $1$ & 11 & $7$ & $21$ & 14091 & $\frac{1}{80}$\\
+$-19$ & 2869 & $\frac{1}{14}$ & $2$ & 50 & $1$ & $22$ & 15950 & $\frac{1}{140}$\\
+$-18$ & 150 & $\frac{1}{2}$ & $3$ & 123 & $1$ & $23$ & 17963 & $\frac{1}{60}$\\
+$-17$ & 1717 & $\frac{1}{8}$ & $4$ & 118 & $\frac{1}{2}$ & $24$ & 5034 & $\frac{1}{54}$\\
+$-16$ & 158 & $\frac{1}{2}$ & $5$ & 395 & $\frac{1}{3}$ & $25$ & 4495 & $\frac{1}{20}$\\
+$-15$ & 885 & $\frac{1}{6}$ & $6$ & 606 & $\frac{1}{11}$ & $26$ & 806 & $\frac{1}{8}$\\
+$-14$ & 574 & $\frac{1}{8}$ & $7$ & 175 & $1$ & $27$ & 3075 & $\frac{1}{15}$\\
+$-13$ & 325 & $\frac{1}{2}$ & $8$ & 302 & $\frac{1}{3}$ & $28$ & 15274 & $\frac{1}{123}$\\
+$-12$ & 66 & $1$ & $9$ & 537 & $\frac{1}{4}$ & $29$ & 33611 & $\frac{1}{120}$\\
+$-11$ & 11 & $\frac{25}{2}$ & $10$ & 2090 & $\frac{1}{25}$ & $30$ & 36870 & $\frac{1}{411}$\\
+\bottomrule
+\end{tabular}
+\caption{The family $(x+y+1)(x+1)(y+1)+kxy$ with a point of order $5$: conductor $N$ and
+$r_k=m^*_k/L'(E_k,0)$.  For $k\ge1$ and $k\le-12$ this is $m(P_k)/L'(E_k,0)$, in agreement with
+Boyd's table.}\label{tab:five}
+\end{table}
+
+\subsection{Points of order $6$}
+The family $P_k=(1+x)(1+y)(x+y)-kxy$ of Section \ref{sec:families} is the universal family for
+$\Gamma_1(6)$; the curve $E_k:P_k=0$ has a rational point of order $6$ ($k\ne0,-1,8$).  Put
+\[
+ m^*_k=\frac3\pi\,\big|D_q(z)+D_q(z^2)\big| ,
+\]
+where $z$ corresponds to the point of order $6$.  Numerically $m(P_k)=m^*_k$ for $k\le-2$ and
+$k\ge9$.  For $1\le k\le7$ the polynomial vanishes on the torus and $m(P_k)\ne m^*_k$, but
+$r_k=m^*_k/L'(E_k,0)$ is still rational.  All fifteen entries of Grayson's tables with $d=6$ that
+contain a relation come from this family.  Seven are the curves of the gap:
+\begin{center}
+\begin{tabular}{l|ccccccc}
+entry & 14A & 36A & 30A & 20B & 90M & 84C & 14C\\\hline
+$k$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$\\
+$r_k$ & $1$ & $\frac12$ & $1$ & $2$ & $\frac12$ & $\frac12$ & $6$
+\end{tabular}
+\end{center}
+The other eight, whose table rows are multiples of $(1;-8,10)$, are the curves $2$-isogenous to
+$E_k$ for $k=-3,-16,-9,-64,-5,-24,-17,-10$ (entries 66B, 90A, 102B, 126E, 130F, 138G, 170I, 180D);
+there $r_k=1$, except $r_{-10}=\frac12$ for 180D, whose row is $(1;-16,20)$.  The two entries with
+$d=6$ and no relation, 114B and 126C, are not in the family.
+
+With $c_n=\sum_j\binom nj^3$ the Franel numbers \eqref{eq:cfranel} and
+\[
+ M_p(k)=\frac{k^{p-1}-1}{p}-\sum_{n=1}^{p-1}\frac1n\sum_{j=0}^{n}\binom{n}{j}^{3}k^{-n}\in\F_p ,
+\]
+the congruence
+\[
+ N\,r_k\,S_p(k)+\varepsilon_k\,M_p(k)\equiv0\pmod p
+\]
+holds with $\varepsilon_k=|k|/2$ if $1\le k\le7$ or $8\mid k$, and $\varepsilon_k=|k|$ otherwise.  We
+tested $63$ values of $k$ between $-64$ and $48$ and all $p<100$: $1331$ cases, no failures
+(Table \ref{tab:six}).  The rule for $8\mid k$ was corrected once: we first had it only for
+$k=\pm16$, the test failed at $k=-8,\pm24$, and the corrected rule then held at six new values
+$k=-64,\pm32,\pm40,48$.
+
+\begin{table}[h]
+\small
+\begin{tabular}{rrl@{\qquad}rrl@{\qquad}rrl}
+\toprule
+$k$ & $N$ & $r_k$ & $k$ & $N$ & $r_k$ & $k$ & $N$ & $r_k$\\
+\midrule
+$-64$ & 126 & $1$ & $-12$ & 660 & $\frac{1}{6}$ & $13$ & 910 & $\frac{1}{6}$\\
+$-40$ & 1170 & $\frac{1}{6}$ & $-11$ & 2090 & $\frac{1}{12}$ & $14$ & 1260 & $\frac{1}{12}$\\
+$-32$ & 310 & $\frac{1}{2}$ & $-10$ & 180 & $\frac{1}{2}$ & $15$ & 210 & $\frac{1}{2}$\\
+$-30$ & 33060 & $\frac{1}{288}$ & $-9$ & 102 & $1$ & $16$ & 34 & $3$\\
+$-29$ & 15022 & $\frac{1}{66}$ & $-8$ & 14 & $10$ & $17$ & 306 & $\frac{1}{2}$\\
+$-28$ & 252 & $\frac{1}{2}$ & $-7$ & 630 & $\frac{1}{6}$ & $18$ & 1140 & $\frac{1}{12}$\\
+$-27$ & 2730 & $\frac{1}{18}$ & $-6$ & 420 & $\frac{1}{6}$ & $19$ & 2090 & $\frac{1}{12}$\\
+$-26$ & 4420 & $\frac{1}{24}$ & $-5$ & 130 & $1$ & $20$ & 1260 & $\frac{1}{12}$\\
+$-25$ & 990 & $\frac{1}{6}$ & $-4$ & 36 & $2$ & $21$ & 6006 & $\frac{1}{48}$\\
+$-24$ & 138 & $1$ & $-3$ & 66 & $1$ & $22$ & 7084 & $\frac{1}{48}$\\
+$-23$ & 15686 & $\frac{1}{84}$ & $-2$ & 20 & $3$ & $23$ & 2070 & $\frac{1}{12}$\\
+$-22$ & 13860 & $\frac{1}{108}$ & $1$ & 14 & $1$ & $24$ & 30 & $5$\\
+$-21$ & 6090 & $\frac{1}{42}$ & $2$ & 36 & $\frac{1}{2}$ & $25$ & 2210 & $\frac{1}{12}$\\
+$-20$ & 2660 & $\frac{1}{18}$ & $3$ & 30 & $1$ & $26$ & 468 & $\frac{1}{4}$\\
+$-19$ & 342 & $\frac{1}{2}$ & $4$ & 20 & $2$ & $27$ & 798 & $\frac{1}{6}$\\
+$-18$ & 2652 & $\frac{1}{24}$ & $5$ & 90 & $\frac{1}{2}$ & $28$ & 4060 & $\frac{1}{24}$\\
+$-17$ & 170 & $1$ & $6$ & 84 & $\frac{1}{2}$ & $29$ & 18270 & $\frac{1}{108}$\\
+$-16$ & 90 & $1$ & $7$ & 14 & $6$ & $30$ & 20460 & $\frac{1}{168}$\\
+$-15$ & 4830 & $\frac{1}{42}$ & $10$ & 220 & $\frac{1}{2}$ & $32$ & 198 & $\frac{1}{2}$\\
+$-14$ & 4004 & $\frac{1}{30}$ & $11$ & 198 & $\frac{1}{2}$ & $40$ & 410 & $\frac{1}{2}$\\
+$-13$ & 1638 & $\frac{1}{12}$ & $12$ & 156 & $\frac{1}{2}$ & $48$ & 210 & $\frac{1}{2}$\\
+\bottomrule
+\end{tabular}
+\caption{The family $(1+x)(1+y)(x+y)-kxy$ with a point of order $6$: conductor $N$ and
+$r_k=m^*_k/L'(E_k,0)$.  ($k=9$ is omitted: the torsion group is not cyclic.)}\label{tab:six}
+\end{table}
+
+\subsection{Points of order $3$}
+Here the right curve is not the Hesse cubic but the curve $3$-isogenous to it,
+\[
+ E_k:\ y^2+kxy+y=x^3,\qquad P=(0,0)\ \text{of order }3 ,
+\]
+the universal family for $\Gamma_1(3)$.  Put $m^*_k=\frac9\pi|D_q(z)|$, and let $\delta$ be the
+number of connected components of $E_k(\mathbb R)$.  Numerically
+$m(x^3+y^3+1-kxy)=m^*_k/\delta$ for $|k|\ge4$, and $r_k=m^*_k/L'(E_k,0)$ is rational for every
+$k$, including the gap $-3\le k\le2$.  Grayson's entry 19A is $k=2$, with $r_2=3$; his entry 19B
+is the Hesse cubic itself at $k=2$, where the point of order $3$ gives no relation.  The constant terms of $\big((x^3+y^3+1)/xy\big)^n$ are given by \eqref{eq:chesse}, so
+\[
+ M_p(k)=\frac{k^{p-1}-1}{p}-\sum_{1\le n<p/3}\frac{(3n)!}{n!^3}\,\frac{k^{-3n}}{3n}\in\F_p ,
+\]
+and the congruence $N\,r_k\,S_p(k)+\varepsilon_k\,M_p(k)\equiv0$ holds with
+$\varepsilon_k=\delta\,|k|$: we tested $-30\le k\le30$ ($k\ne0,3$) and $p<100$, $1231$ cases with
+no failures (Table \ref{tab:three}).
+
+\begin{table}[h]
+\small
+\begin{tabular}{rrl@{\qquad}rrl@{\qquad}rrl}
+\toprule
+$k$ & $N$ & $r_k$ & $k$ & $N$ & $r_k$ & $k$ & $N$ & $r_k$\\
+\midrule
+$-30$ & 27027 & $\frac{1}{189}$ & $-10$ & 1027 & $\frac{1}{8}$ & $12$ & 189 & $1$\\
+$-29$ & 1526 & $\frac{1}{9}$ & $-9$ & 378 & $\frac{1}{3}$ & $13$ & 2170 & $\frac{1}{9}$\\
+$-28$ & 21979 & $\frac{1}{131}$ & $-8$ & 77 & $1$ & $14$ & 2717 & $\frac{1}{9}$\\
+$-27$ & 19710 & $\frac{1}{108}$ & $-7$ & 370 & $\frac{1}{3}$ & $15$ & 1674 & $\frac{1}{6}$\\
+$-26$ & 17603 & $\frac{1}{128}$ & $-6$ & 27 & $3$ & $16$ & 4069 & $\frac{1}{16}$\\
+$-25$ & 7826 & $\frac{1}{36}$ & $-5$ & 38 & $2$ & $17$ & 4886 & $\frac{1}{15}$\\
+$-24$ & 171 & $1$ & $-4$ & 91 & $1$ & $18$ & 5805 & $\frac{1}{21}$\\
+$-23$ & 12194 & $\frac{1}{99}$ & $-3$ & 54 & $1$ & $19$ & 854 & $\frac{1}{3}$\\
+$-22$ & 2135 & $\frac{1}{12}$ & $-2$ & 35 & $1$ & $20$ & 7973 & $\frac{1}{24}$\\
+$-21$ & 2322 & $\frac{1}{15}$ & $-1$ & 14 & $2$ & $21$ & 1026 & $\frac{1}{3}$\\
+$-20$ & 8027 & $\frac{1}{64}$ & $1$ & 26 & $1$ & $22$ & 10621 & $\frac{1}{48}$\\
+$-19$ & 6886 & $\frac{1}{33}$ & $2$ & 19 & $3$ & $23$ & 6070 & $\frac{1}{15}$\\
+$-18$ & 5859 & $\frac{1}{57}$ & $4$ & 37 & $3$ & $24$ & 13797 & $\frac{1}{54}$\\
+$-17$ & 2470 & $\frac{1}{18}$ & $5$ & 14 & $14$ & $25$ & 15598 & $\frac{1}{48}$\\
+$-16$ & 4123 & $\frac{1}{24}$ & $6$ & 189 & $1$ & $26$ & 17549 & $\frac{1}{45}$\\
+$-15$ & 378 & $\frac{1}{3}$ & $7$ & 158 & $1$ & $27$ & 4914 & $\frac{1}{18}$\\
+$-14$ & 2771 & $\frac{1}{21}$ & $8$ & 485 & $\frac{1}{2}$ & $28$ & 4385 & $\frac{1}{14}$\\
+$-13$ & 278 & $\frac{1}{2}$ & $9$ & 702 & $\frac{1}{3}$ & $29$ & 24362 & $\frac{1}{57}$\\
+$-12$ & 1755 & $\frac{1}{15}$ & $10$ & 973 & $\frac{1}{5}$ & $30$ & 333 & $1$\\
+$-11$ & 1358 & $\frac{1}{12}$ & $11$ & 326 & $1$ &  & & \\
+\bottomrule
+\end{tabular}
+\caption{The family $y^2+kxy+y=x^3$ with a point of order $3$: conductor $N$ and
+$r_k=m^*_k/L'(E_k,0)$.}\label{tab:three}
+\end{table}
+
+\subsection{Points of order $7$}\label{sec:seven}
+For order $7$ there is no family of the form $k-Q(x,y)$: the universal curve over $X_1(7)$,
+\[
+ E_d:\ y^2+(1+d-d^2)xy+(d^2-d^3)y=x^3+(d^2-d^3)x^2,\qquad P=(0,0),
+\]
+is a $K3$ surface over the $d$-line, and the sums are no longer built from binomial coefficients.
+The congruence survives in a modified form.  Let $z$ correspond to $P$ and put
+\[
+ m^*_d=\frac7\pi\,\big|3D_q(z)-5D_q(z^2)+5D_q(z^3)\big| .
+\]
+In the normalisation of Bloch and Grayson this is the combination
+$5D_q(\zeta)+5D_q(\zeta^2)+3D_q(\zeta^3)$; their entries 174G ($d=3$) and 26D ($d=2$) are the
+statements $r_3=1$ and $r_2=5$, where $r_d=m^*_d/L'(E_d,0)$.
+
+Let $u=1/d$.  The period of $E_d$ near $d=\infty$ is $\Omega(u)=\sum\Omega_nu^n=1+3u+12u^2+59u^3+\cdots$,
+with
+\begin{multline*}
+ n^2\Omega_n=(9n^2-9n+3)\Omega_{n-1}-(13n^2-26n+15)\Omega_{n-2}\\+(4n^2-12n+9)\Omega_{n-3}+(n-2)^2\Omega_{n-4},
+\end{multline*}
+and numerically (to $22$ digits)
+\[
+ m^*_d=16\log|d|-\sum_{n\ge1}\frac{c_n}{n}d^{-n},\qquad \sum_{n\ge0} c_nu^n=\Omega(u)R(u),
+\]
+where
+\[
+ R(u)=\frac{16-138u+160u^2-34u^3-10u^4}{1-8u+5u^2+u^3}.
+\]
+The integers $c_n$ play the role of the constant terms in the earlier families; we do not know
+a formula for $\Omega_n$ or $c_n$ as a binomial sum.  Two things
+change.  First, the series cannot simply be cut off at $n=p$: put $\gamma_n=-c_n/n$ if $p\nmid n$
+and $\gamma_{pm}=-(c_{pm}-c_m)/(pm)$, which is $p$-integral, and let
+\[
+ N_p(u)=\frac{\sum_{n\ge1}\gamma_nu^n}{\sum_{m\ge0}\Omega_mu^{pm}}\in\F_p[[u]] .
+\]
+This is the construction of Proposition \ref{prop:dwork}, where the quotient was shown to be
+the polynomial $N_p$ of degree at most $p$ given by a Frobenius difference.  Here there is no
+Laurent polynomial, and we observe instead that $N_p(u)$ is a polynomial of degree $2p-1$
+($8$ for $p=5$): for every prime $5\le p<80$ its coefficients of $u^n$ vanish for
+$2p\le n\le10p$, the range we computed, and $\Omega(u)/\Omega(u^p)$ is a polynomial of degree
+exactly $2(p-1)$ in the same range.  We have no proof; finitely many coefficients cannot show
+that a power series terminates.  Second, the Fermat quotient is weighted by
+$R$:
+\[
+ M_p(d)=R(1/d)\,\frac{d^{p-1}-1}{p}+N_p(1/d)\in\F_p .
+\]
+\begin{conjecture}\label{conj:seven}
+For every integer $d\ne0,1$ and every prime $p\ge5$ not dividing $Nd$ or the denominator of
+$R(1/d)$,
+\[
+ N\,r_d\,S_p(d)+\frac{\delta\,d^2}{2}\,M_p(d)\equiv0\pmod p ,
+\]
+where $\delta$ is the number of connected components of $E_d(\mathbb R)$.
+\end{conjecture}
+We tested the $39$ integers $-20\le d\le20$, $d\ne0,1$, and $p<80$.  For each $d$ we first
+computed $r_d$ from the congruence alone, by the Chinese remainder theorem on half of the
+primes, and then compared: the congruence holds at all $713$ pairs $(d,p)$, and the predicted
+$r_d$ agrees with $m^*_d/L'(E_d,0)$ to $15$ digits in all $39$ rows, for conductors up to
+$2{,}372{,}790$ (Table \ref{tab:seven}).  The shape of $M_p$ and the constant $\delta d^2/2$ were
+found using $|d|\le10$; the $20$ values with $|d|>10$ were computed afterwards.  The
+congruence fails at the non-integral values $d=1/2$, $1/3$, $2/3$, $3/2$, $-1/2$ that we
+tried.
+
+\begin{table}[h]
+\small
+\begin{tabular}{rrl@{\qquad}rrl@{\qquad}rrl}
+\toprule
+$d$ & $N$ & $r_d$ & $d$ & $N$ & $r_d$ & $d$ & $N$ & $r_d$\\
+\midrule
+$-20$ & 2372790 & $\frac{1}{3870}$ & $-7$ & 10766 & $\frac{1}{15}$ & $8$ & 574 & $2$\\
+$-19$ & 1869790 & $\frac{1}{1918}$ & $-6$ & 22386 & $\frac{1}{49}$ & $9$ & 762 & $1$\\
+$-18$ & 970482 & $\frac{1}{1562}$ & $-5$ & 10470 & $\frac{1}{27}$ & $10$ & 7530 & $\frac{1}{10}$\\
+$-17$ & 745518 & $\frac{1}{1166}$ & $-4$ & 2110 & $\frac{1}{4}$ & $11$ & 46090 & $\frac{1}{36}$\\
+$-16$ & 211582 & $\frac{1}{224}$ & $-3$ & 678 & $\frac{1}{2}$ & $12$ & 42042 & $\frac{1}{42}$\\
+$-15$ & 157470 & $\frac{1}{280}$ & $-2$ & 294 & $1$ & $13$ & 71058 & $\frac{1}{68}$\\
+$-14$ & 920010 & $\frac{1}{1659}$ & $-1$ & 26 & $13$ & $14$ & 226954 & $\frac{1}{140}$\\
+$-13$ & 657566 & $\frac{1}{772}$ & $2$ & 26 & $5$ & $15$ & 346710 & $\frac{1}{364}$\\
+$-12$ & 229242 & $\frac{1}{389}$ & $3$ & 174 & $1$ & $16$ & 63870 & $\frac{1}{60}$\\
+$-11$ & 155298 & $\frac{1}{273}$ & $4$ & 258 & $1$ & $17$ & 91358 & $\frac{1}{48}$\\
+$-10$ & 4730 & $\frac{1}{6}$ & $5$ & 490 & $1$ & $18$ & 339762 & $\frac{1}{306}$\\
+$-9$ & 42630 & $\frac{1}{84}$ & $6$ & 1230 & $\frac{1}{3}$ & $19$ & 463638 & $\frac{1}{364}$\\
+$-8$ & 6378 & $\frac{1}{12}$ & $7$ & 546 & $1$ & $20$ & 71630 & $\frac{1}{42}$\\
+\bottomrule
+\end{tabular}
+\caption{The universal curve with a point of order $7$: conductor $N$ and $r_d=m^*_d/L'(E_d,0)$,
+as predicted by Conjecture \ref{conj:seven} and confirmed numerically.}\label{tab:seven}
+\end{table}
+
+Together with the entries with $d=3,4,5,6$, this accounts for $32$ of the $36$ relations in
+Grayson's tables.  The remaining four have $d=8,9,10,12$.
+
+\section{A test in genus two}\label{sec:genus2}
+
+Beilinson's conjecture for $K_2$ of a curve $C$ of genus $g$ compares the leading coefficient
+$L^*(C,0)$ with a $g\times g$ determinant of regulators.  Dokchitser, de Jeu and Zagier
+\cite{DJZ} tested it numerically for hyperelliptic curves and tabulated the rational numbers that
+appear; they remark that these data may be useful for the formulation of conjectures about this
+rational number.  In this section we report a first experiment in genus $2$.  It is much less
+extensive than the experiments above, and we state the outcome as an observation, not as a
+conjecture.
+
+\subsection{The curves and the rational numbers}
+For integers $0<v_1<v_2$ let
+\[
+ C:\ y^2+f(x)\,y+x^6=0,\qquad f(x)=2x^3+(v_1x+1)(v_2x+1),
+\]
+a curve of genus $2$ \cite[Example 10.8]{DJZ}.  The factors $v_jx+1$ of the $2$-torsion
+polynomial give classes $M_j$ of $\{y^2/x^6,\ v_jx+1\}$ in $K_2(C)$, and $\{-y,-x\}$ gives a
+class $M$.  With $\Lambda=\langle M_1,M_2,2M\rangle$ and $R(\Lambda)$ the regulator determinant,
+\cite[Table 6]{DJZ} lists the rational number
+\[
+ Q=\frac{L^*(C,0)}{R(\Lambda)} .
+\]
+We used the two curves of that table whose conductor is exactly divisible by $2$:
+$(v_1,v_2)=(1,8)$ with $N=826$ and $Q=\frac1{56}$, and $(v_1,v_2)=(8,9)$ with $N=1338$ and
+$Q=\frac1{28}$.  (For the others the software we used does not find the Euler factor at $2$.)
+
+\subsection{The $L$-side}
+There are no modular symbols, but twisted $L$-values can be computed numerically.  Let
+$\Omega^-$ be the absolute value of the determinant of the periods of $dx/(2y+f)$ and
+$x\,dx/(2y+f)$ over a basis of the anti-invariant part of $H_1(C(\mathbb C),\Z)$.  For a prime
+$p\nmid N$ and $1\le a<p$ put
+\[
+ \lambda(a)=\frac1{p-1}\sum_{\chi\ \mathrm{odd}}\chi(a)\,\frac{\tau(\bar\chi)^2\,L(C,\chi,1)}{\Omega^-},
+\]
+the sum over the odd Dirichlet characters modulo $p$.  For an elliptic curve the same formula,
+with $\tau(\bar\chi)$ to the first power, returns the modular symbols $[a/p]$, by Birch's formula;
+we checked this.  Deligne's conjecture predicts that the $\lambda(a)$ are rational.  For the two
+curves and every prime tested they are integers to $12$ digits: multiples of $8$ for the first
+curve and of $16$ for the second.  For example, for the first curve and $p=5$ they are
+$-8,0,0,8$.  We put
+\[
+ S_p=\sum_{a=1}^{p-1}a^{-1}\lambda(a)\in\F_p .
+\]
+
+\subsection{The $K$-side}
+Here we use the Frobenius difference of Section \ref{sec:frob}, with one coordinate system for
+each symbol.  For $v=v_j$ put $X=1+vx$, $Y=v^3y$; the equation of $C$ becomes
+\[
+ Q_v(X,Y)=Y^2+F_v(X)\,Y+(X-1)^6=0,\qquad F_v(X)=v^3f\Big(\frac{X-1}{v}\Big),
+\]
+a polynomial with integer coefficients whose Newton polygon has the two interior points $(1,1)$
+and $(2,1)$.  Let $A_1(v),A_2(v)\in\F_p$ be the coefficients of $X^pY^p$ and $X^{2p}Y^p$ in
+$(Q_v^p-Q_v(X^p,Y^p))/p$, and let
+\[
+ D_p=\det\begin{pmatrix}
+ (A_1(v_1)+A_2(v_1))/v_1^2 & A_2(v_1)/v_1\\[2pt]
+ (A_1(v_2)+A_2(v_2))/v_2^2 & A_2(v_2)/v_2
+ \end{pmatrix}.
+\]
+The combinations in the rows express the two symbols in a common basis: the interior points
+$(a,1)$ of $Q_v$ correspond to the differentials $(1+vx)^{a-1}dx/(v^2(2y+f))$.
+
+For genus $1$ this construction gives nothing new but can be tested: on the curves
+$y^2+(2x^2+vx+1)y+x^4=0$, $v=\pm1,\pm2,\pm3,5,6,7$, the coefficient of $X^pY^p$ in the Frobenius
+difference of the analogous polynomial, divided by $N\,S_p$, is a fixed rational number for all
+primes $p<60$ ($-4,-8,-24,-60,-6,-7$ for $v=1,2,3,5,6,7$), with $S_p$ the sum of modular symbols.
+
+\subsection{The observation}
+For both curves and all primes tested,
+\begin{equation}\label{eq:g2}
+ 16\,D_p\equiv\frac{3}{Q}\,S_p\pmod p .
+\end{equation}
+\begin{center}
+\begin{tabular}{l|rrrrrrr|l}
+$(v_1,v_2)=(1,8)$,\ \ $p$ & 5&11&13&17&19&23& & \\\hline
+$D_p$ & 2&3&9&4&13&4 & & \\
+$S_p$ & 4&5&12&2&13&19 & & \\
+$D_p/S_p$ & 3&5&4&2&1&22 & & $=\frac{21}{2}=\frac{3}{16Q}$\\[6pt]
+$(v_1,v_2)=(8,9)$,\ \ $p$ & 5&7&11&13&17&19&23& \\\hline
+$D_p$ & 4&0&7&10&0&16&5 & \\
+$S_p$ & 1&1&5&5&0&13&13 & \\
+$D_p/S_p$ & 4&0&8&2&--&10&11 & $=\frac{21}{4}=\frac{3}{16Q}$
+\end{tabular}
+\end{center}
+For the second curve $D_7=0$, as it must be since $7$ divides $21$, and at $p=17$ both sides
+vanish.
+
+How much this shows should be stated carefully.  The form of $D_p$ and of $S_p$ was selected
+among $60$ variants (the change of basis, the power of $a$ in $S_p$, a possible factor of the
+Hasse--Witt determinant) using the first five primes of the first curve, and the constant
+$\frac{3}{16}$ was read off there.  The checks made after everything was fixed are $p=23$ for the
+first curve and all seven primes for the second: eight checks, of which one is the simultaneous
+vanishing at $p=17$.  That is suggestive but far from the evidence of the previous sections.  If
+the pattern persists, \eqref{eq:g2} predicts the rational numbers of \cite{DJZ} from finite
+arithmetic on the $K$-side and twisted $L$-values on the $L$-side.
+
+\subsection*{Computations}
+Scripts and data: \url{https://github.com/matrogers/boyd-conjectures}, directory
+\texttt{claude/mod-p-law-20261217}.  The module described in Appendix \ref{sec:software} computes the
+rational numbers of every family in both ways.  The congruence was found in computer experiments carried out
+with the AI system Claude (Anthropic), which also wrote the scripts.
+
+\appendix
+\section{Software}\label{sec:software}
+
+The file \texttt{boyd\_rationals.py} in the repository is a Python module for SageMath.  For
+each family of this paper (\texttt{boyd}, \texttt{order3}, \texttt{order4}, \texttt{order5},
+\texttt{order6}, \texttt{order7}, \texttt{hesse}) it provides two functions.  The function
+\texttt{predict} returns the rational number given by the congruence: it solves the congruence
+for $r$ modulo successive primes, combines the residues by the Chinese remainder theorem,
+reconstructs a rational number, and stops when the result has not changed for six further
+primes.  The function \texttt{numeric} computes the regulator from elliptic dilogarithms, or the
+Mahler measure by numerical integration, divides by $L'(E,0)$, and returns the nearest rational
+number of small denominator.  Here is the case $k=13$ of Boyd's family.
+
+\begin{verbatim}
+from boyd_rationals import predict, numeric
+
+# r_13 from the congruence: finite arithmetic only
+r, primes = predict('boyd', 13, details=True)
+print('predicted r_13 =', r)
+print('primes used    =', primes)
+
+# r_13 from the regulator (elliptic dilogarithm) and from the
+# Mahler measure, divided by L'(E_13, 0)
+reg = numeric('boyd', 13, details=True)
+mah = numeric('boyd', 13, source='mahler', details=True)
+print('conductor      =', reg['conductor'])
+print("regulator/L'   =", reg['ratio'])
+print("Mahler/L'      =", mah['ratio'])
+print('recognised     =', reg['rational'])
+\end{verbatim}
+The output is
+\begin{verbatim}
+predicted r_13 = 1/4
+primes used    = [7, 11, 19, 23, 29, 31, 37, 41]
+conductor      = 663
+regulator/L'   = 0.250000000000001
+Mahler/L'      = 0.250000000000001
+recognised     = 1/4
+\end{verbatim}
+The primes $13$ and $17$ are missing because they divide the conductor $663=3\cdot13\cdot17$,
+and $5$ is missing because $S_5(13)\equiv M_5(13)\equiv0$, one of the cases of simultaneous
+vanishing discussed in Section \ref{sec:mahler}.  Running the module with the argument
+\texttt{--test} compares the two functions on a sample of $44$ parameters from all seven
+families.
+
+\begin{thebibliography}{99}
+\bibitem{ABLR} A.~Alfarano, P.~Bianucci, M.~N.~Lal\'in and B.~Ringeling, \emph{Machine learning the arithmetic of Boyd's Mahler measure conjectures}, J.\ Math.\ Artif.\ Intell.\ \textbf{1} (2026), Art.~2; arXiv:2608.00615.
+\bibitem{As} M.~Asakura, \emph{New $p$-adic hypergeometric functions and syntomic regulators}, J.\ Th\'eor.\ Nombres Bordeaux \textbf{35} (2023), 393--451.
+\bibitem{AC} M.~Asakura and M.~Chida, \emph{A numerical approach toward the $p$-adic Beilinson conjecture for elliptic curves over $\Q$}, Res.\ Math.\ Sci.\ \textbf{10} (2023), Paper No.~11.
+\bibitem{Be} A.~A.~Beilinson, \emph{Higher regulators and values of $L$-functions}, J.\ Soviet Math.\ \textbf{30} (1985), 2036--2070.
+\bibitem{BG} S.~Bloch and D.~Grayson, \emph{$K_2$ and $L$-functions of elliptic curves: computer calculations}, in: Applications of algebraic $K$-theory to algebraic geometry and number theory, Part I, Contemp.\ Math.\ 55, Amer.\ Math.\ Soc., 1986, 79--88.
+\bibitem{Bo} D.~W.~Boyd, \emph{Mahler's measure and special values of $L$-functions}, Experiment.\ Math.\ \textbf{7} (1998), 37--82.
+\bibitem{Br1} F.~Brunault, \emph{R\'egulateurs $p$-adiques explicites pour le $K_2$ des courbes elliptiques}, Publ.\ Math.\ Besan\c{c}on (2010), 29--57.
+\bibitem{BZ} F.~Brunault and W.~Zudilin, \emph{Many variations of Mahler measures}, Cambridge University Press, 2020.
+\bibitem{Cr} J.~E.~Cremona, \emph{Algorithms for modular elliptic curves}, 2nd ed., Cambridge University Press, 1997.
+\bibitem{De} C.~Deninger, \emph{Deligne periods of mixed motives, $K$-theory and the entropy of certain $\Z^n$-actions}, J.\ Amer.\ Math.\ Soc.\ \textbf{10} (1997), 259--281.
+\bibitem{DJZ} T.~Dokchitser, R.~de Jeu and D.~Zagier, \emph{Numerical verification of Beilinson's conjecture for $K_2$ of hyperelliptic curves}, Compos.\ Math.\ \textbf{142} (2006), 339--373.
+\bibitem{LR} M.~N.~Lal\'in and M.~D.~Rogers, \emph{Functional equations for Mahler measures of genus-one curves}, Algebra Number Theory \textbf{1} (2007), 87--117.
+\bibitem{Ma} Ju.~I.~Manin, \emph{Parabolic points and zeta functions of modular curves}, Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{36} (1972), 19--66.
+\bibitem{MSD} B.~Mazur and P.~Swinnerton-Dyer, \emph{Arithmetic of Weil curves}, Invent.\ Math.\ \textbf{25} (1974), 1--61.
+\bibitem{RV} F.~Rodriguez-Villegas, \emph{Modular Mahler measures I}, in: Topics in number theory, Kluwer, 1999, 17--48.
+\bibitem{RZ1} M.~Rogers and W.~Zudilin, \emph{From $L$-series of elliptic curves to Mahler measures}, Compos.\ Math.\ \textbf{148} (2012), 385--414.
+\end{thebibliography}
+\end{document}
+
