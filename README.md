@@ -1,6 +1,6 @@
 # beilinson-rationals
 
-[![version](https://img.shields.io/badge/version-0.1.0-blue.svg)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-0.2.0-blue.svg)](CHANGELOG.md)
 [![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![python](https://img.shields.io/badge/python-3.9%2B-blue.svg)](pyproject.toml)
 [![SageMath](https://img.shields.io/badge/SageMath-10.9-orange.svg)](https://www.sagemath.org)

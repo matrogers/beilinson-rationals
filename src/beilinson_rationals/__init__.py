@@ -20,7 +20,7 @@ from .core import predict, numeric, r_boyd, r_order3, r_order4, r_order5, r_orde
 from .families import FAMILIES, Family
 from .sequences import _franel as franel, _apery as apery, _omega7 as omega7
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __all__ = ["predict", "numeric", "families", "FAMILIES", "Family", "r_boyd", "r_order3", "r_order4", "r_order5",
            "r_order6", "r_order7", "r_hesse", "franel", "apery", "omega7", "__version__"]
 
