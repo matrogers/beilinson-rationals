@@ -63,7 +63,7 @@ Check that it works:
 The virtual environment must be created with Sage's own Python and must see Sage's packages, hence
 `--system-site-packages`.
 
-    git clone <this repository> boyd-padic
+    git clone https://github.com/matrogers/boyd-padic.git
     cd boyd-padic
     sage -python -m venv --system-site-packages .venv          # in a conda env: python -m venv --system-site-packages .venv
     source .venv/bin/activate
