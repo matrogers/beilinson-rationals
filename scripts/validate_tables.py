@@ -1,7 +1,7 @@
 """Validate the package against every row of the reference tables in tables/*.csv.
 
 For each row (family, parameter, conductor, r) this checks
-  * the conductor of the curve,
+  * the conductor and the root number of the curve,
   * predict(family, parameter) == r                      (congruences; always)
   * numeric(family, parameter) == r                      (regulator / L'(E,0); with --numeric)
   * Mahler measure / L'(E,0) agrees with r to 6 digits   (with --numeric, where the Mahler measure applies)
@@ -26,11 +26,11 @@ TABLES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 
 def load(family):
     with open(os.path.join(TABLES, family + '.csv')) as f:
-        return [(family, int(r['parameter']), int(r['conductor']), r['r']) for r in csv.DictReader(f)]
+        return [(family, int(r['parameter']), int(r['conductor']), r['r'], int(r['root_number'])) for r in csv.DictReader(f)]
 
 
 def check(job):
-    family, a, N, r, do_numeric = job
+    family, a, N, r, w, do_numeric = job
     from sage.all import QQ, ZZ
     import beilinson_rationals as br
     t0 = time.time(); notes = []; ok = True
@@ -38,6 +38,8 @@ def check(job):
         E, _ = br.FAMILIES[family].curve(ZZ(a))
         if ZZ(E.conductor()) != N:
             ok = False; notes.append('conductor %s != table %s' % (E.conductor(), N))
+        if E.root_number() != w:
+            ok = False; notes.append('root number %s != table %s' % (E.root_number(), w))
         p = br.predict(family, a)
         if p != QQ(r):
             ok = False; notes.append('predict gives %s' % p)

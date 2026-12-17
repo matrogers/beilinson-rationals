@@ -125,7 +125,10 @@ numeric('order7', 6, details=True)
 
 [TABLES.md](TABLES.md) lists the rational number for every parameter covered in the paper: 407 rows in seven families
 (Boyd's family for `k ≤ 70`, the order 3, 4, 5, 6 and 7 families, and the Hesse family). The same data are in
-`tables/*.csv` with columns `parameter, conductor, curve, r`.
+`tables/*.csv` with columns `parameter, conductor, curve, root_number, r`.
+
+Sign convention: `L'(E,0)` here means the positive number `N·L(E,2)/(4π²)`, so every `r` is positive. Boyd uses the true
+derivative, which carries the root number `w`; his rational number is `w·r`, negative exactly where `root_number` is −1.
 
 To recompute everything and compare with the tables:
 

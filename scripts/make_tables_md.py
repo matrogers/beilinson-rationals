@@ -14,7 +14,7 @@ def read(f):
     return list(csv.DictReader(open(os.path.join(T, f + '.csv'))))
 def write(f, rows):
     with open(os.path.join(T, f + '.csv'), 'w', newline='') as h:
-        w = csv.DictWriter(h, ['parameter', 'conductor', 'curve', 'r']); w.writeheader(); w.writerows(rows)
+        w = csv.DictWriter(h, ['parameter', 'conductor', 'curve', 'root_number', 'r']); w.writeheader(); w.writerows(rows)
 def label(fam, a):
     try: return br.FAMILIES[fam].curve(ZZ(a))[0].cremona_label()
     except Exception: return ''
@@ -22,6 +22,7 @@ for fam in ('boyd', 'order4', 'order5', 'order6', 'order3', 'order7'):
     rows = read(fam)
     for r in rows:
         r['curve'] = r['curve'] or label(fam, int(r['parameter']))
+        r['root_number'] = str(br.FAMILIES[fam].curve(ZZ(int(r['parameter'])))[0].root_number())
     write(fam, rows)
 hes = []
 for r in read('order3'):
@@ -35,10 +36,13 @@ out = ['# Reference tables', '',
        "ratio regulator / L'(E,0) (15–20 digits) and agrees with the value predicted by the congruences.",
        'They are numerical/conjectural values, not theorems, except where an identity has been proved in the literature.',
        'The same data are in `tables/*.csv`; `python scripts/validate_tables.py` rechecks every row.', '',
-       'A blank curve means the conductor is beyond the Cremona database shipped with Sage.', '']
+       'A blank curve means the conductor is beyond the Cremona database shipped with Sage.', '',
+       "**Sign convention.** Here `L'(E,0)` means the positive number `N·L(E,2)/(4π²)`, so every `r` is positive. The true",
+       "derivative is `w·N·L(E,2)/(4π²)` with `w` the root number, so Boyd's rational number is `w·r`: negative exactly in",
+       'the rows with `w = −1`.', '']
 for fam in ('boyd', 'order4', 'order5', 'order6', 'order3', 'hesse', 'order7'):
     title, par, what = TITLE[fam]; rows = read(fam)
-    out += ['## ' + title, '', '`r` = ' + what + '. %d rows.' % len(rows), '', '| %s | conductor | curve | r |' % par, '|---:|---:|:---|:---|']
-    out += ['| %s | %s | %s | %s |' % (r['parameter'], r['conductor'], r['curve'], r['r']) for r in rows] + ['']
+    out += ['## ' + title, '', '`r` = ' + what + '. %d rows.' % len(rows), '', '| %s | conductor | curve | w | r |' % par, '|---:|---:|:---|---:|:---|']
+    out += ['| %s | %s | %s | %s | %s |' % (r['parameter'], r['conductor'], r['curve'], r['root_number'].replace('-', '−'), r['r']) for r in rows] + ['']
 open(os.path.join(ROOT, 'TABLES.md'), 'w').write('\n'.join(out))
 print('wrote TABLES.md,', sum(len(read(f)) for f in TITLE), 'rows')

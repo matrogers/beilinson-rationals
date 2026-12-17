@@ -11,3 +11,4 @@ First release.
 
 Renamed from `boyd-padic` to `beilinson-rationals` (import `beilinson_rationals`, command `beilinson-rationals`) before release.
 * Reference tables (`TABLES.md`, `tables/*.csv`, 407 rows) and `scripts/validate_tables.py`; `tables/validation.log` is a full run (`--numeric`).
+* Root-number column in the tables (Boyd's sign is w·r); `validate_tables.py` checks it. `tables/validation.log` predates this column.
