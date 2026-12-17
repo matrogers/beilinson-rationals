@@ -121,6 +121,22 @@ numeric('order7', 6, details=True)
 * `predict(..., verbose=True)` – print the residue and the current candidate at each prime.
 * `numeric(..., digits=20, max_denominator=100000)` – working precision and the bound for rational recognition.
 
+## Reference tables and validation
+
+[TABLES.md](TABLES.md) lists the rational number for every parameter covered in the paper: 407 rows in seven families
+(Boyd's family for `k ≤ 70`, the order 3, 4, 5, 6 and 7 families, and the Hesse family). The same data are in
+`tables/*.csv` with columns `parameter, conductor, curve, r`.
+
+To recompute everything and compare with the tables:
+
+    python scripts/validate_tables.py                  # predictions for all 407 rows
+    python scripts/validate_tables.py --numeric -j 4   # also regulator/L' and Mahler/L', 4 processes
+    python scripts/validate_tables.py order7 boyd      # selected families
+    python scripts/validate_tables.py --max-conductor 100000
+
+It prints one line per row and ends with `PASS` or `FAIL` (nonzero exit status on failure).
+`scripts/make_tables_md.py` regenerates `TABLES.md` from the CSV files.
+
 ## How `predict` works
 
 For a prime `p ≥ 5` of good reduction the conjectural congruence is

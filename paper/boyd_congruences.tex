@@ -1041,15 +1041,16 @@ arithmetic on the $K$-side and twisted $L$-values on the $L$-side.
 
 \subsection*{Computations}
 Scripts and data: \url{https://github.com/matrogers/boyd-conjectures}, directory
-\texttt{claude/mod-p-law-20261217}.  The module described in Appendix \ref{sec:software} computes the
+\texttt{claude/mod-p-law-20261217}.  The package described in Appendix \ref{sec:software} computes the
 rational numbers of every family in both ways.  The congruence was found in computer experiments carried out
 with the AI system Claude (Anthropic), which also wrote the scripts.
 
 \appendix
 \section{Software}\label{sec:software}
 
-The file \texttt{boyd\_rationals.py} in the repository is a Python module for SageMath.  For
-each family of this paper (\texttt{boyd}, \texttt{order3}, \texttt{order4}, \texttt{order5},
+The Python package \texttt{beilinson\_rationals} runs on top of SageMath.  It is at
+\begin{center}\url{https://github.com/matrogers/beilinson-rationals}\end{center}
+and its README explains the installation.  For each family of this paper (\texttt{boyd}, \texttt{order3}, \texttt{order4}, \texttt{order5},
 \texttt{order6}, \texttt{order7}, \texttt{hesse}) it provides two functions.  The function
 \texttt{predict} returns the rational number given by the congruence: it solves the congruence
 for $r$ modulo successive primes, combines the residues by the Chinese remainder theorem,
@@ -1059,7 +1060,7 @@ Mahler measure by numerical integration, divides by $L'(E,0)$, and returns the n
 number of small denominator.  Here is the case $k=13$ of Boyd's family.
 
 \begin{verbatim}
-from boyd_rationals import predict, numeric
+from beilinson_rationals import predict, numeric
 
 # r_13 from the congruence: finite arithmetic only
 r, primes = predict('boyd', 13, details=True)
@@ -1086,9 +1087,11 @@ recognised     = 1/4
 \end{verbatim}
 The primes $13$ and $17$ are missing because they divide the conductor $663=3\cdot13\cdot17$,
 and $5$ is missing because $S_5(13)\equiv M_5(13)\equiv0$, one of the cases of simultaneous
-vanishing discussed in Section \ref{sec:mahler}.  Running the module with the argument
-\texttt{--test} compares the two functions on a sample of $44$ parameters from all seven
-families.
+vanishing discussed in Section \ref{sec:mahler}.  The same computation from the command line is
+\texttt{beilinson-rationals boyd 13 --numeric}.  The repository also contains reference tables
+of the rational numbers for all the parameters covered in this paper ($407$ rows in seven
+families), and a script, \texttt{scripts/validate\_tables.py}, that recomputes every row in both
+ways.
 
 \begin{thebibliography}{99}
 \bibitem{ABLR} A.~Alfarano, P.~Bianucci, M.~N.~Lal\'in and B.~Ringeling, \emph{Machine learning the arithmetic of Boyd's Mahler measure conjectures}, J.\ Math.\ Artif.\ Intell.\ \textbf{1} (2026), Art.~2; arXiv:2608.00615.

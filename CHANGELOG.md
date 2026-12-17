@@ -10,3 +10,4 @@ First release.
 * Copy of the paper in `paper/`.
 
 Renamed from `boyd-padic` to `beilinson-rationals` (import `beilinson_rationals`, command `beilinson-rationals`) before release.
+* Reference tables (`TABLES.md`, `tables/*.csv`, 407 rows) and `scripts/validate_tables.py`; `tables/validation.log` is a full run (`--numeric`).
