@@ -1,4 +1,4 @@
-"""boyd_padic -- predict the rational numbers in Boyd's Mahler measure conjectures and in the Bloch-Grayson tables.
+"""beilinson_rationals -- predict the rational numbers in Boyd's Mahler measure conjectures and in the Bloch-Grayson tables.
 
 Two independent routes to the rational number r in   regulator = r * L'(E, 0):
 
@@ -12,7 +12,7 @@ Neither is a proof.  Requires SageMath; see the README.
 try:
     import sage.all  # noqa: F401
 except ImportError as exc:  # pragma: no cover
-    raise ImportError("boyd_padic needs SageMath: run it with Sage's Python (e.g. `sage -python`) "
+    raise ImportError("beilinson_rationals needs SageMath: run it with Sage's Python (e.g. `sage -python`) "
                       "or inside a conda/mamba environment that provides the `sage` package.") from exc
 
 from .core import predict, numeric, r_boyd, r_order3, r_order4, r_order5, r_order6, r_order7, r_hesse

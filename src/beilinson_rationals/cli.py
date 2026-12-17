@@ -1,4 +1,4 @@
-"""Command line interface:  python -m boyd_padic <family> <parameter> [...]"""
+"""Command line interface:  python -m beilinson_rationals <family> <parameter> [...]"""
 import argparse
 
 import mpmath as mp
@@ -9,10 +9,10 @@ from .families import FAMILIES
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="boyd_padic", description="Rational numbers in Boyd's conjectures and the Bloch-Grayson tables "
+    ap = argparse.ArgumentParser(prog="beilinson_rationals", description="Rational numbers in Boyd's conjectures and the Bloch-Grayson tables "
                                  "(conjectural predictions from congruences, and numerical values).")
     from . import __version__
-    ap.add_argument("--version", action="version", version="boyd_padic " + __version__)
+    ap.add_argument("--version", action="version", version="beilinson_rationals " + __version__)
     ap.add_argument("family", choices=sorted(FAMILIES))
     ap.add_argument("parameters", type=int, nargs="+", help="integer parameter(s): k, t or d depending on the family")
     ap.add_argument("--numeric", action="store_true", help="also compute regulator/L'(E,0) (and Mahler/L' where it applies)")

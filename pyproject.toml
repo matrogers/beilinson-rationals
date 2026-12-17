@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "boyd-padic"
+name = "beilinson-rationals"
 version = "0.1.0"
 description = "Predict the rational numbers in Boyd's Mahler measure conjectures and the Bloch-Grayson tables from congruences"
 readme = "README.md"
@@ -24,7 +24,7 @@ dependencies = ["mpmath"]
 test = ["pytest"]
 
 [project.scripts]
-boyd-padic = "boyd_padic.cli:main"
+beilinson-rationals = "beilinson_rationals.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

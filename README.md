@@ -1,4 +1,4 @@
-# boyd-padic
+# beilinson-rationals
 
 [![version](https://img.shields.io/badge/version-0.1.0-blue.svg)](CHANGELOG.md)
 [![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -67,8 +67,8 @@ Check that it works:
 The virtual environment must be created with Sage's own Python and must see Sage's packages, hence
 `--system-site-packages`.
 
-    git clone https://github.com/matrogers/boyd-padic.git
-    cd boyd-padic
+    git clone https://github.com/matrogers/beilinson-rationals.git
+    cd beilinson-rationals
     sage -python -m venv --system-site-packages .venv          # in a conda env: python -m venv --system-site-packages .venv
     source .venv/bin/activate
     pip install -e ".[test]"
@@ -78,14 +78,14 @@ The virtual environment must be created with Sage's own Python and must see Sage
 ### 3. Check the installation
 
     pytest                     # 54 tests, a few seconds
-    boyd-padic --version
+    beilinson-rationals --version
 
 ## Running the calculations
 
 ### From Python
 
 ```python
-from boyd_padic import predict, numeric
+from beilinson_rationals import predict, numeric
 
 predict('boyd', 13)                         # 1/4   from the congruences
 numeric('boyd', 13)                         # 1/4   regulator / L'(E,0)
@@ -111,9 +111,9 @@ numeric('order7', 6, details=True)
 
 ### From the command line
 
-    boyd-padic boyd 7 10 24                # predictions only
-    boyd-padic order5 -4 --numeric         # prediction and numerical value
-    python -m boyd_padic order7 6 8 10
+    beilinson-rationals boyd 7 10 24                # predictions only
+    beilinson-rationals order5 -4 --numeric         # prediction and numerical value
+    python -m beilinson_rationals order7 6 8 10
 
 ### Options
 

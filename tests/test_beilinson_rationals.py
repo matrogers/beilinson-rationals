@@ -2,7 +2,7 @@
 import pytest
 from sage.all import QQ, binomial
 
-import boyd_padic as bp
+import beilinson_rationals as bp
 
 # r_k for k + x + 1/x + y + 1/y (Boyd 1998 and later numerical work)
 BOYD = {1: '1', 2: '1', 3: '2', 5: '6', 6: '1/2', 7: '1/2', 8: '4', 9: '1/2', 10: '1/8', 12: '2', 13: '1/4', 16: '11', 20: '1/2', 24: '1/8'}
